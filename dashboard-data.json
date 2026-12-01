@@ -75365,7 +75365,7 @@
     }
   },
   "capability": {
-    "lastRefreshed": "2026-11-24T01:43:32Z",
+    "lastRefreshed": "2026-12-01T04:46:03Z",
     "points": [
       {
         "metricId": "metr",
@@ -76588,6 +76588,123 @@
         "value": 59.1,
         "sourceUrl": "https://labs.scale.com/leaderboard/swe_bench_pro",
         "fetchDate": "2026-11-24"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-11-19",
+        "label": "Claude Fable 5.2 (HLE)",
+        "value": 74,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-10-25",
+        "label": "Claude Opus 5.5 (HLE)",
+        "value": 68,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-09-03",
+        "label": "GPT-6 Astra (HLE)",
+        "value": 55,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-06-09",
+        "label": "Claude Fable 5 (HLE)",
+        "value": 53,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-05-28",
+        "label": "Claude Opus 4.8 (HLE)",
+        "value": 46,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-04-23",
+        "label": "GPT-5.5 xhigh (HLE)",
+        "value": 44,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "reasoning",
+        "pointDate": "2026-03-05",
+        "label": "GPT-5.4 xhigh (HLE)",
+        "value": 42,
+        "sourceUrl": "https://benchlm.ai/benchmarks/hle",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "coding",
+        "pointDate": "2026-11-13",
+        "label": "Claude Opus 5.5 (SWE-bench Pro)",
+        "value": 90,
+        "sourceUrl": "https://benchlm.ai/benchmarks/swe-bench-pro",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "coding",
+        "pointDate": "2026-09-22",
+        "label": "Claude Fable 5.1 (SWE-bench Pro)",
+        "value": 81,
+        "sourceUrl": "https://benchlm.ai/benchmarks/swe-bench-pro",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "coding",
+        "pointDate": "2026-06-09",
+        "label": "Claude Fable 5 (SWE-bench Pro)",
+        "value": 80,
+        "sourceUrl": "https://benchlm.ai/benchmarks/swe-bench-pro",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "coding",
+        "pointDate": "2026-10-18",
+        "label": "GPT-5.4 xhigh (SWE-bench Pro)",
+        "value": 59,
+        "sourceUrl": "https://benchlm.ai/benchmarks/swe-bench-pro",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "coding",
+        "pointDate": "2026-07-10",
+        "label": "GPT-5.5 (SWE-bench Pro)",
+        "value": 59,
+        "sourceUrl": "https://benchlm.ai/benchmarks/swe-bench-pro",
+        "fetchDate": "2026-12-01"
+      },
+      {
+        "metricId": "normalized",
+        "seriesKey": "coding",
+        "pointDate": "2025-08-07",
+        "label": "GPT-5 High (SWE-bench Pro)",
+        "value": 42,
+        "sourceUrl": "https://benchlm.ai/benchmarks/swe-bench-pro",
+        "fetchDate": "2026-12-01"
       }
     ],
     "slots": [
@@ -76595,7 +76712,7 @@
         "slot": "reasoning",
         "benchmarkName": "Humanity's Last Exam (HLE)",
         "sourceUrl": "https://agi.safe.ai/",
-        "fetchDate": "2026-11-24",
+        "fetchDate": "2026-12-01",
         "saturated": false,
         "successorNote": "",
         "note": "Expert-vetted questions across 100+ subjects, deliberately built to resist the saturation that overtook MMLU. Frontier models are near 55-61% against an expert baseline of roughly 90% within specialty, so real headroom and real spread remain. SOURCE PINNED to the official site: a refresh run once replaced this with a Wikipedia article, which is not a score source."
@@ -76604,13 +76721,18 @@
         "slot": "coding",
         "benchmarkName": "SWE-bench Pro",
         "sourceUrl": "https://labs.scale.com/leaderboard/swe_bench_pro",
-        "fetchDate": "2026-11-24",
+        "fetchDate": "2026-12-01",
         "saturated": false,
         "successorNote": "",
         "note": "Real GitHub issue resolution on PRIVATE codebases that are legally inaccessible to model trainers, so contamination is structurally prevented rather than merely checked for. SOURCE PINNED to Scale's PUBLIC STANDARDIZED leaderboard and not to vendor self-reports: the two disagree by about twenty points (leaders near 60 standardized against 80-90 self-reported), and mixing them would rebuild a pool-roll error one field down. Replaced SWE-bench Verified, which saturated: OpenAI stopped reporting it in early 2026."
       }
     ],
     "log": [
+      {
+        "runDate": "2026-12-01",
+        "foundNew": true,
+        "summary": "+13 points (0 superseded)"
+      },
       {
         "runDate": "2026-11-24",
         "foundNew": true,
