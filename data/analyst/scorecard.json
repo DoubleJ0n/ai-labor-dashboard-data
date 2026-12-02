@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "description": "Each analyst run pre-registers a condition that would overturn it within its horizon; later runs score it. FIRED means the data did what the analyst said would prove it wrong. NOT_FIRED means the horizon passed and it did not, which is weak evidence for the reading, since most falsifiers sit at levels rarely reached. Derived from runs.json; the dissent log is untouched.",
-  "lastRefreshed": "2026-11-25T23:57:18Z",
-  "runs": 40,
+  "lastRefreshed": "2026-12-02T13:27:31Z",
+  "runs": 41,
   "tally": {
     "FIRED": 8,
-    "NOT_FIRED": 9,
+    "NOT_FIRED": 10,
     "NOT_YET_DUE": 23,
     "UNCHECKABLE": 0
   },
-  "settled": 17,
-  "firedSharePct": 47.1,
+  "settled": 18,
+  "firedSharePct": 44.4,
   "byVerdict": {
     "DISPLACEMENT": {
       "FIRED": 6,
@@ -21,15 +21,15 @@
     },
     "AUGMENTATION": {
       "FIRED": 2,
-      "NOT_FIRED": 7,
+      "NOT_FIRED": 8,
       "NOT_YET_DUE": 16,
       "UNCHECKABLE": 0,
-      "runs": 25
+      "runs": 26
     }
   },
   "streak": {
     "verdict": "AUGMENTATION",
-    "runs": 8,
+    "runs": 9,
     "dataMonths": 2,
     "since": "2026-11-04T21:42:52Z"
   },
@@ -220,13 +220,13 @@
       "dataMonth": "2026-07",
       "verdict": "AUGMENTATION",
       "confidence": "LOW",
-      "outcome": "NOT_YET_DUE",
-      "reason": "registered this run",
+      "outcome": "NOT_FIRED",
+      "reason": "the horizon passed without every condition being met",
       "by": "2026-11-26",
       "horizonDays": 90,
-      "distanceToThreshold": null,
-      "observed": null,
-      "threshold": null,
+      "distanceToThreshold": -0.5,
+      "observed": 0,
+      "threshold": -0.5,
       "falsifierPlain": "This reading is wrong if the reabsorption panel's headline prime-age employment ratio falls to a 12-month change of -0.5 points or worse (from 0 now) while exposed-vs-control control-industry job growth stays at or above +0.5% year-over-year, showing exposed workers failing to land even though the rest of the economy is not in a general slump.",
       "flippedFromPriorRun": false
     },
@@ -633,6 +633,21 @@
       "observed": null,
       "threshold": null,
       "falsifierPlain": "This reading is wrong if the prime-age employment-population ratio's 12-month change (reabsorption headline) falls to -0.1 points or worse while control-industry job growth (exposed_vs_control_jobs control_value) is still at or above 0%, because that combination would show people failing to land rather than merely moving.",
+      "flippedFromPriorRun": false
+    },
+    {
+      "runAt": "2026-12-02T13:27:31Z",
+      "dataMonth": "2026-10",
+      "verdict": "AUGMENTATION",
+      "confidence": "LOW",
+      "outcome": "NOT_YET_DUE",
+      "reason": "registered this run",
+      "by": "2027-03-02",
+      "horizonDays": 90,
+      "distanceToThreshold": null,
+      "observed": null,
+      "threshold": null,
+      "falsifierPlain": "This reading is wrong if the prime-age (25-54) employment-to-population ratio's 12-month change drops to -0.1 points or worse while control-industry (construction/leisure-hospitality/education-health) job growth stays at or above 0.5% YoY — that combination would mean exposed-industry losses are finally showing up as net displacement rather than being absorbed elsewhere, and it would not be explainable as a generic downturn since the control legs would still be healthy.",
       "flippedFromPriorRun": false
     }
   ]
