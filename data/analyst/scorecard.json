@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "description": "Each analyst run pre-registers a condition that would overturn it within its horizon; later runs score it. FIRED means the data did what the analyst said would prove it wrong. NOT_FIRED means the horizon passed and it did not, which is weak evidence for the reading, since most falsifiers sit at levels rarely reached. Derived from runs.json; the dissent log is untouched.",
-  "lastRefreshed": "2026-12-03T17:44:15Z",
-  "runs": 42,
+  "lastRefreshed": "2026-12-04T22:56:53Z",
+  "runs": 43,
   "tally": {
     "FIRED": 8,
     "NOT_FIRED": 11,
-    "NOT_YET_DUE": 23,
+    "NOT_YET_DUE": 24,
     "UNCHECKABLE": 0
   },
   "settled": 19,
@@ -22,15 +22,15 @@
     "AUGMENTATION": {
       "FIRED": 2,
       "NOT_FIRED": 8,
-      "NOT_YET_DUE": 17,
+      "NOT_YET_DUE": 18,
       "UNCHECKABLE": 0,
-      "runs": 27
+      "runs": 28
     }
   },
   "streak": {
     "verdict": "AUGMENTATION",
-    "runs": 10,
-    "dataMonths": 2,
+    "runs": 11,
+    "dataMonths": 3,
     "since": "2026-11-04T21:42:52Z"
   },
   "flips": 5,
@@ -663,6 +663,21 @@
       "observed": null,
       "threshold": null,
       "falsifierPlain": "This reading is wrong if the long-term-unemployed share's 12-month rise climbs to 4.2 points or more (crossing its own attention line) while the exposed-vs-control jobs gap simultaneously sets a new multi-month low at or below -2.9, together showing exits from AI-exposed work failing to land rather than moving sideways.",
+      "flippedFromPriorRun": false
+    },
+    {
+      "runAt": "2026-12-04T22:56:53Z",
+      "dataMonth": "2026-11",
+      "verdict": "AUGMENTATION",
+      "confidence": "LOW",
+      "outcome": "NOT_YET_DUE",
+      "reason": "registered this run",
+      "by": "2027-03-04",
+      "horizonDays": 90,
+      "distanceToThreshold": null,
+      "observed": null,
+      "threshold": null,
+      "falsifierPlain": "This reading is wrong if the reabsorption panel's prime-age employment-population ratio (12-month change) falls to -0.62 points or worse at the same time the exposed-vs-control jobs differential falls to -2.48 or worse, within 90 days.",
       "flippedFromPriorRun": false
     }
   ]
