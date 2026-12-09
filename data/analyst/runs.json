@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Append-only Analyst run history. Every run, nothing overwritten. Reset 2026-07-27; see archive/ for prior runs.",
-  "lastRefreshed": "2026-12-04T22:56:53Z",
+  "lastRefreshed": "2026-12-09T01:38:56Z",
   "runs": [
     {
       "runAt": "2026-07-30T04:19:57Z",
@@ -14467,8 +14467,31 @@
       "chainAgreesWithVerdict": "not comparable",
       "computedDissent": null,
       "falsifierResolution": {
-        "outcome": "NOT_YET_DUE",
-        "reason": "registered this run"
+        "outcome": "NOT_FIRED",
+        "reason": "the horizon passed without every condition being met",
+        "weight": "Weak evidence for the reading this was attached to. Most falsifiers sit at levels rarely reached, so not firing is the expected outcome; read the distances below before treating it as confirmation.",
+        "conditions": [
+          {
+            "role": "primary",
+            "panel": "reabsorption",
+            "field": "headline.change_over_12_months",
+            "comparator": "at_or_above",
+            "threshold": 0.3,
+            "observed": 0.1,
+            "met": false,
+            "distanceToThreshold": 0.2
+          },
+          {
+            "role": "secondary",
+            "panel": "exposed_vs_control_jobs",
+            "field": "exposed_value",
+            "comparator": "at_or_above",
+            "threshold": -0.5,
+            "observed": -1.36,
+            "met": false,
+            "distanceToThreshold": 0.86
+          }
+        ]
       },
       "falsifierRecordAtRun": {
         "FIRED": 5,
@@ -36459,6 +36482,844 @@
         "totalInputTokens": 68336,
         "totalOutputTokens": 29596,
         "costUsd": 0.648948,
+        "rate": {
+          "input": 3,
+          "output": 15,
+          "intro": false
+        }
+      }
+    },
+    {
+      "runAt": "2026-12-09T01:38:56Z",
+      "dataMonth": "2026-11",
+      "model": "claude-sonnet-5",
+      "effort": "high",
+      "verdict": "AUGMENTATION",
+      "falsifier": {
+        "panel": "exposed_vs_control_jobs",
+        "field": "differential_exposed_minus_control",
+        "comparator": "at_or_below",
+        "value": -2.48,
+        "unit": "percentage points (YoY growth rate differential, exposed minus control)",
+        "also": {
+          "panel": "reabsorption",
+          "field": "headline.change_over_12_months",
+          "comparator": "at_or_below",
+          "value": -0.1
+        },
+        "by": "2027-03-09",
+        "horizonDays": 90,
+        "scorable": true,
+        "unscorableReason": null
+      },
+      "falsifierPlain": "The exposed-vs-control jobs gap crosses its own pre-registered alarm line (-2.48) while the prime-age employment ratio's 12-month change turns negative (at or below -0.1), together showing exposed-specific contraction that the aggregate labor market has stopped absorbing.",
+      "falsifierHorizonDays": 90,
+      "publishedNoteCompliance": {
+        "words": 374,
+        "numbers": 9,
+        "lengthBand": "ordinary"
+      },
+      "fullAnalysisStats": {
+        "present": true,
+        "words": 968
+      },
+      "namedConfounder": null,
+      "mechanicalState": "BREAK",
+      "breadth": 2,
+      "gainsVisible": false,
+      "pairedState": {
+        "state": "REALLOCATION",
+        "plain": "Jobs are moving, not disappearing",
+        "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+        "attribution": {
+          "z": 1.73,
+          "moving": true,
+          "wideThisMonth": true,
+          "heldForMonths": 3,
+          "label": "gap wide and holding"
+        },
+        "reabsorption": {
+          "employmentFalling": -0.05,
+          "moving": false,
+          "label": "aggregate holding"
+        },
+        "attributionLineZ": 0,
+        "attributionSustainMonths": 3,
+        "reabsorptionLine": 0,
+        "definitions": {
+          "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+          "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+        },
+        "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement.",
+        "path": [
+          {
+            "month": "2024-10",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 3.29,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.03,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2024-11",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 3.24,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.1,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2024-12",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 3.03,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.13,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-01",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.98,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.07,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-02",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.52,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.03,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-03",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.29,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.13,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-04",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.08,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.2,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-05",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.03,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.23,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-06",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 1.91,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.13,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-07",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 1.7,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.27,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-08",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 1.44,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.23,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-09",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 1.24,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.3,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-11",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 0.96,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.05,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2025-12",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 1.14,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.15,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-01",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 1.84,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.13,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-02",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 1.91,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.17,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-03",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 1.9,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.2,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-04",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 1.94,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.17,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-05",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 2.14,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.2,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-06",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.13,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.07,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-07",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 1.95,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.07,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-08",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.37,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.27,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-09",
+            "state": "DISPLACEMENT",
+            "plain": "Jobs are going away",
+            "reading": "AI-exposed work is diverging AND the aggregate is deteriorating, so the outflow is not landing.",
+            "attribution": {
+              "z": 2.4,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": 0.1,
+              "moving": true,
+              "label": "aggregate deteriorating"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          },
+          {
+            "month": "2026-11",
+            "state": "REALLOCATION",
+            "plain": "Jobs are moving, not disappearing",
+            "reading": "AI-exposed work is diverging from the rest of the economy, and the aggregate labour market is absorbing the outflow.",
+            "attribution": {
+              "z": 1.73,
+              "moving": true,
+              "wideThisMonth": true,
+              "heldForMonths": 3,
+              "label": "gap wide and holding"
+            },
+            "reabsorption": {
+              "employmentFalling": -0.05,
+              "moving": false,
+              "label": "aggregate holding"
+            },
+            "attributionLineZ": 0,
+            "attributionSustainMonths": 3,
+            "reabsorptionLine": 0,
+            "definitions": {
+              "widening": "the exposed-minus-control job-growth gap is at least 0 standard deviation further below its 2010-01..2019-12 average, that window fixed and never rolling, AND has been for 3 consecutive readings. The run requirement is the newer half and it is what stops the vertical axis deciding this grid on its own: one month past the line used to establish this axis, the gap has been past the line since 2023, and the result was that the only thing ever changing the quadrant was an economy-wide employment change that an ordinary recession moves",
+              "deteriorating": "the prime-age (25-54) employment-population ratio is LOWER than it was twelve months ago, on the mean of the latest 3 monthly readings (re-registered 2026-11-09: the single-month reading switched sides on sampling noise alone, twelve times since 2023). A change against raw zero, with no baseline, no reference year and no threshold, because those were all the wrong kind of answer here: a level against 2019 anchored the boundary to a cyclical peak and would have read displacement across most of the 2010s, and z-scoring the change against 2010-2019 scored a mature expansion against a decade of recovery. Zero involves no distribution, so nothing can contaminate it."
+            },
+            "lineRationale": "Both axes cross at zero, and zero is a fact about each measure rather than a chosen threshold: the gap sitting at its own 2010s norm, and employment flat year-over-year. Validated before adoption — this never calls the 2014-2019 boom displacement."
+          }
+        ]
+      },
+      "pairedStateAgreesWithVerdict": "agrees",
+      "chainAgreesWithVerdict": "diverges",
+      "computedDissent": "The analyst read AUGMENTATION from the panels without being shown either mechanical reading, and the rule-based chain reads BREAK with 2 of three differentials firing. Recorded, not resolved: these are different routes through the same data, and neither one overrules the other. The grid in particular turns on a single economy-wide series sitting near zero, so a month's disagreement with it is ordinary rather than a mark against either reading.",
+      "falsifierResolution": {
+        "outcome": "NOT_YET_DUE",
+        "reason": "registered this run"
+      },
+      "falsifierRecordAtRun": {
+        "FIRED": 8,
+        "NOT_FIRED": 12,
+        "NOT_YET_DUE": 23,
+        "UNCHECKABLE": 0
+      },
+      "inputHash": "aa1995c982ecfc3fb376d44831b174a1955ff483de61ebb0c7df2bbb2ed78777",
+      "flippedFromPriorRun": false,
+      "priorRunVerdict": "AUGMENTATION",
+      "panelHeadlines": {
+        "labor_productivity": {
+          "value": 2.4,
+          "date": "2026-09"
+        },
+        "exposed_vs_control_jobs": {
+          "value": -2.29,
+          "date": "2026-11"
+        },
+        "reabsorption": {
+          "value": null,
+          "date": null
+        },
+        "exposed_vs_control_wages": {
+          "value": -0.08,
+          "date": "2026-11"
+        },
+        "individual_wage_growth": {
+          "value": null,
+          "date": "2026-09"
+        },
+        "job_postings_spread": {
+          "value": -31.2,
+          "date": "2026-11"
+        },
+        "worker_share_of_income": {
+          "value": -1.1,
+          "date": "2026-09"
+        },
+        "ai_adoption": {
+          "value": 24.6,
+          "date": "2026-11"
+        },
+        "ai_use_automation_vs_augmentation": {
+          "value": 43.1,
+          "date": "2025-09-15"
+        },
+        "macro_regime": {
+          "value": 0.2,
+          "date": null
+        },
+        "ai_capability_metr": {
+          "value": 186,
+          "date": "Claude Mythos Preview"
+        },
+        "ai_capability_gdpval_ratings": {
+          "value": 1866,
+          "date": "2026-12"
+        },
+        "ai_capability_vs_human_experts": {
+          "value": 70.9,
+          "date": "2025-12"
+        }
+      },
+      "newsSources": [
+        {
+          "id": "bls_employment_situation",
+          "role": "ground_truth",
+          "status": "fetched",
+          "note": "from pool FRED numbers"
+        },
+        {
+          "id": "ap_jobs_report",
+          "role": "texture",
+          "status": "failed",
+          "note": "HTTP 403"
+        },
+        {
+          "id": "fed_liberty_street",
+          "role": "confounder_depth",
+          "status": "fetched",
+          "note": "1 item(s)"
+        },
+        {
+          "id": "fed_atlanta_macroblog",
+          "role": "confounder_depth",
+          "status": "no_relevant_items",
+          "note": "optional; absence is normal"
+        }
+      ],
+      "passes": {
+        "pass1": {
+          "verdict": "AUGMENTATION",
+          "confidence": "LOW",
+          "confidenceBasis": "Corroborating: reabsorption (headline prime-age employment ratio 80.7%, +0.1 12m change, 0.75pt above 2019 reference, rising on the 3-month fast horizon too; layoffs_rate and u6-minus-u3 both running BELOW their historical norm) and exposed_vs_control_jobs (differential -2.29, still attention-level but recovering from -2.46, i.e. not widening, which is the condition the panel's own weighting_rule treats as reallocation rather than displacement). Weakening/refuting: job_postings_spread (leading indicator, occupation-cut; spread widened -3.7 over six months and -1.5 in the latest month alone, with no decomposition available to say whether that is exposed weakening or control strengthening); exposed_vs_control_wages (historical ~0.7pt exposed pay premium has eroded to roughly zero, attention-level at 1.57 sigma, and since exposed employment is falling, composition bias should mechanically inflate this average, not erode it — so the erosion is at minimum unresolved and arguably understates weakness); secondary reabsorption readout long_term_unemployed_share is rising (+3.6pts 12m) and sits just under its attention line on both horizons. Doubt left unmet: signal persistence — the \"recovery\" in the jobs gap rests on the two most recent CES months, which the panel's own revision note flags as the least reliable (preliminary, subject to later benchmark revision), so part of the case for \"not displacement\" rests on the shakiest data point in the whole panel. That is the reason this sits at LOW rather than MEDIUM.",
+          "falsifier": {
+            "panel": "exposed_vs_control_jobs",
+            "field": "differential_exposed_minus_control",
+            "comparator": "at_or_below",
+            "value": -2.48,
+            "unit": "percentage points (YoY growth rate differential, exposed minus control)",
+            "also": {
+              "panel": "reabsorption",
+              "field": "headline.change_over_12_months",
+              "comparator": "at_or_below",
+              "value": -0.1
+            },
+            "by": "2027-03-09",
+            "horizonDays": 90,
+            "scorable": true,
+            "unscorableReason": null
+          },
+          "falsifierPlain": "The exposed-vs-control jobs gap crosses its own pre-registered alarm line (-2.48) while the prime-age employment ratio's 12-month change turns negative (at or below -0.1), together showing exposed-specific contraction that the aggregate labor market has stopped absorbing.",
+          "reasoningLog": "Population tagging first. Three populations appear throughout: EXPOSED industries (information/professional-business/financial, per CES), CONTROL industries (construction/leisure-hospitality/education-health, per CES), and ECONOMY-WIDE (CPS prime-age ratio, CPS long-term unemployment share, JOLTS hires/quits/layoffs, U-6/U-3, Atlanta Fed wage tracker, productivity, worker income share, AI adoption survey). I have kept these separate throughout and flagged wherever a panel's population limits what it can say.\n\nexposed_vs_control_jobs (ATTRIBUTION, as_of 2026-11): exposed -1.36% YoY, control +0.93% YoY, differential -2.29, up from -2.46 last month, \"recovering over last 4 readings\" per the streak field. Against the preferred fixed pre-2020 baseline this is 1.73 sigma from normal — past the attention line (1) but short of the alarm line (2, at differential -2.48). The panel's own measurement_artifact is explicit that a widening gap is equally consistent with mass displacement and with perfect reallocation (100 exposed jobs cut, 100 absorbed in control, nobody left behind) — the gap cannot distinguish these, and its own weighting_rule says a widening gap only becomes a displacement question once reabsorption is checked. Our gap is not currently widening, which if anything is the more benign case under the panel's own logic. Caveat I must register: CES's \"how this survey revises\" note says the two most recent months are the least reliable and a turn appearing in them may not survive — so the apparent \"recovery\" could itself wash out on revision. I am citing a real number while flagging that it's built on the shakiest part of the series. Named moving sides: exposed industries are genuinely contracting in absolute terms (-1.36%) while control industries are genuinely growing (+0.93%) — this is not a case where only one side is moving.\n\nInversion: the strongest reading under which this panel supports DISPLACEMENT instead is exactly the fragility just noted — a 2-month uptick in a preliminary, soon-to-be-revised series is thin ground for calling anything resolved, and the underlying level (1.73 sigma, attention-band) still represents a genuine, specific contraction in exposed industries that has not actually returned to normal. I take this seriously and it is part of why confidence is LOW, not higher.\n\nreabsorption (as_of 2026-11, survey legs; JOLTS legs as_of 2026-10 — vintage note on the panel flags this explicitly, so I'm using the fresher headline as the decider per its own reading_rule). Headline: prime-age (25-54) employment-population ratio 80.7%, +0.1 over 12 months (rising, which is the \"not deterioration\" direction), 0.75 points above the 2019 reference level, and the 3-month fast horizon (+0.3, also rising) agrees with the headline direction. Deviation from normal is 0.61 (below the attention line of 1) against the preferred fixed baseline — meaning growth is a bit slower than the 2010s norm but not abnormally so. The decomposition's raw employed/population change figures are explicitly contaminated by the January Census control-population rebasing (a real, stated artifact, not noise I am inventing) and the panel tells me to trust the ratio, not the legs' size — I have done that. Secondary readouts: long_term_unemployed_share is 28%, +3.6pts over 12 months, deviation 0.89 (just under attention on both the 12-month and 3-month horizons) — this is the one secondary readout that is genuinely close to flipping, and I'm registering it as a real, if not yet crossed, concern. hires_minus_quits is softening (deviation 0.76, still under attention) — hires 3.4%, quits 2.1%, so hiring is outpacing quitting by a shrinking but still positive margin; I am naming both legs per the \"both_sides_note\" requirement rather than just citing the net. layoffs_rate and the U6-minus-U3 underemployment gap are both running BELOW their historical norm (deviation -1.06 to -1.35), i.e., actively healthy, not just not-deteriorating. Reading layoffs alongside hires per the panel's own reading_rule_with_hires: soft-ish hiring plus low layoffs is closer to a \"frozen\" labor market (fewer entrants replacing exits) than a \"shedding\" one — worth naming as the specific texture of what a decelerating-but-not-falling labor market looks like here, rather than leaving it as an undifferentiated \"holding steady.\"\n\nInversion: the strongest reading under which this panel's healthy numbers would actually support DISPLACEMENT is the one the panel itself volunteers — a level reading is slow to register a fresh turn from a high starting point, and the headline's 12-month change (+0.1) is well below its historical average rise (+0.42), so what looks like health could be early-stage deceleration that hasn't shown up as an outright level decline yet. I take this as a live possibility, not a settled one, and it is part of the reason I am not rating this MEDIUM.\n\nexposed_vs_control_wages (ATTRIBUTION, as_of 2026-11): exposed 3.34% YoY, control 3.42% YoY, differential -0.08, essentially flat and much closer to zero than the historical norm (fixed baseline mean +0.70 in exposed's favor), giving a deviation of 1.57 sigma — attention-level, meaning exposed workers have lost the pay-growth edge they typically carry over control. This is an aggregate industry average over a changing population, and its own measurement_artifact is explicit: since exposed employment is FALLING, a composition story (juniors leaving, skewing the survivors senior) and a genuine pay-weakness story predict the SAME observation, so this panel cannot separate them on its own. Worse for my own verdict: composition bias should mechanically inflate, not erode, the exposed average when junior workers leave — so the fact that the premium eroded despite that upward bias is, if anything, evidence the true underlying pay story is weaker than the headline 3.34% suggests. I am not papering over this: it is the most uncomfortable number for an AUGMENTATION call. individual_wage_growth (COMPOSITION_CONTROL, ECONOMY-WIDE, as_of 2026-09, 3 months old) is the designated cross-check: stayers at 3.5%, switchers at 4.4%, switcher premium 0.9, itself slightly below its own historical norm (deviation -0.72). This is economy-wide and cannot confirm or deny an exposed-specific story, but it does show nothing dramatically anomalous in the broader wage-growth picture, which is mild reassurance that the exposed/control convergence is not part of some sweeping collapse — though I stress this is a population mismatch (economy-wide vs exposed) and I am not pairing its magnitude directly against the industry panel's magnitude, only its shape.\n\nInversion: the strongest AUGMENTATION-side reading of the wage panel (absolute 3.34% growth is still solidly positive, nominal pay is not falling) is real but thin, since the metric that matters for attribution — the differential against control, not the level — has moved into attention territory.\n\njob_postings_spread (ATTRIBUTION, occupation-cut, as_of 2026-11, earliest-moving of the three attribution panels): exposed postings sit 21.2% BELOW their own Feb-2020 level; control postings sit 10% ABOVE theirs — naming both sides rather than only the spread, as required. Spread is -31.2, widened by -3.7 over six months and by roughly -1.5 in the latest month alone (prior -29.7). The panel's own measurement_artifact says the LEVEL is substantially a legacy 2022 interest-rate event and instructs reading the CHANGE, not the level — I have done that, and the change is genuinely further widening, not stabilizing. However, I do not have a decomposition of which leg drove the six-month change: it could be exposed demand continuing to soften, or it could be control-side postings accelerating further (immigration-sensitive labor supply effects on construction/leisure, or housing-cycle effects on construction specifically, are both named in the panel's own caveats as live confounders for the control leg). Absent that decomposition, I am treating this as a real, unresolved caution rather than a vote for displacement — it is the clearest point of tension with the \"gap is recovering\" read from the jobs panel, and per the panel's own role note, postings move first and are the most likely to be right first when they disagree with the others. I am registering this explicitly as an unmet doubt rather than quietly setting it aside.\n\nlabor_productivity (GAINS_TEST, ECONOMY-WIDE, as_of 2026-09, 3 months old / one quarter behind the November attribution panels — noting the vintage gap as required): 2.4%, up slightly from 2.3%, still below the 2.7% \"internet-boom\" line for a second straight quarter. This is context only per its own panel_role: gains showing up would be what augmentation looks like, and they are not showing up at boom pace, but absence of a boom is also consistent with the technology being too new to register. I am not claiming this as positive augmentation evidence — it is neutral, and I say so plainly rather than quietly recruiting it as support.\n\nworker_share_of_income (DESCRIPTIVE, ECONOMY-WIDE, as_of 2026-09): declining for the 8th straight quarter, with the latest 4-quarter decline in the fastest 7% of all such declines on record. This is a real move, but the panel's own notes are explicit that this series has declined for four decades for reasons predating AI, and recessions alone have produced faster 4-quarter drops (2009, 2010) than the current one — so \"faster than usual\" here is a business-cycle-shaped statement, not an AI-shaped one, and the panel is economy-wide regardless. I am setting aside any AI attribution here on the panel's own stated grounds, not merely because its role label tells me to.\n\nai_adoption (DEPLOYMENT_CONTEXT): 24.6% of firms, rising steadily, size-gradient shows adoption concentrated in larger employers (38.7% of firms with 100-249 employees vs 23.2% of 1-4 employee firms) meaning worker exposure is understated by the firm-count headline. This establishes that deployment is real and growing — it removes the objection that there's no AI to point to — but per its own role note it says nothing about whether any firm's adoption cost anyone a job, since it asks about presence of a tool, not whether a role was eliminated, and there is no firm-level link to any layoff series. I am using it only to confirm deployment exists, not as labor evidence.\n\nai_use_automation_vs_augmentation, ai_capability_metr, ai_capability_gdpval_ratings, ai_capability_vs_human_experts: all either DESCRIPTIVE/stale (automation-vs-augmentation split is 15 months old and flat across releases) or explicitly does_not_contribute (the three capability panels measure what models can do against each other or against benchmark tasks, not what happened to any worker). I read them, note the GDPval expert-parity panel is the most persuasive-looking of the three precisely because it has a human baseline, which is exactly why its own role note tells me to be careful rather than to lean on it — a model beating an expert on a benchmark task is not an employer's layoff decision. None of these four move the verdict in either direction.\n\nmacro_regime (CONFOUNDER_CHECK, as_of 2026-12, current): yield curve not inverted (10yr-2yr spread +0.2), real 10-year yield 2.9%, expected inflation 2.1%. Per the panel's own role note, the curve is forward-looking and cannot clear weakness already in the data, so I did not use it to exculpate anything. Instead I ran the contemporaneous test on the control industries as instructed: control job growth (+0.93% YoY) and control wage growth (3.42% YoY) are both healthy, and hands-on postings are 10% above their own 2020 baseline — none of that looks like a control group in a general downturn. This rules out \"ordinary macro slump\" as the explanation for whatever softness exists in exposed industries; it does not, however, resolve whether that exposed-specific softness is displacement or reallocation, which is exactly why I went to the reabsorption panel rather than stopping here. I considered naming a CONFOUNDED verdict around interest-rate sensitivity in exposed industries (financial/real estate, and professional-services' staffing-agency component, both flagged in the panel's own industry-proxy caveat as liable to move on non-AI causes) but rejected it: I have no independent series isolating a current staffing- or rate-driven downturn distinct from the exposed/control split itself, so invoking it would be citing a caveat as if it were a named, corroborated cause, which the instructions warn against. I register the limitation on attribution precision instead of promoting it to a verdict.\n\nNews package: BLS Employment Situation (ground_truth, ECONOMY-WIDE): nonfarm payrolls 159,209k, -6k vs prior month (essentially flat), unemployment 4%. This is one month of preliminary establishment data, noisy, and economy-wide — it does not bear on exposed-vs-control attribution and is broadly consistent with the \"not obviously deteriorating\" read from the reabsorption panel. NY Fed Liberty Street piece on LinkedIn tightness indicators (confounder_depth): title and link only, no figures supplied in the payload, so there is nothing numeric here to test against the series; I am setting it aside as a pointer rather than evidence, which is the honest way to handle a named source with no attached data. Fetch gap on ap_jobs_report: noted, run proceeds anyway; I have no missing-data workaround to apply beyond noting that any AI-attribution framing a wire story might have offered this month is simply absent from what I have, so I am not inferring anything from its absence.\n\nCross-panel observation worth recording: the dashboard's own explicit decision rule for reallocation-vs-displacement (gap widening + reabsorption steady = reallocation, not displacement) is built for a widening gap, and our gap is actually narrowing. That is the single fact doing the most work in tipping this toward AUGMENTATION/\"displacement not started\" rather than DISPLACEMENT — but I want it on record that this tip rests on the least reliable two data points in the exposed_vs_control_jobs series (per CES's own revision caveat), that the earliest-moving attribution panel (postings) is still moving the wrong way without a clean decomposition, and that the wage differential eroded in a direction composition bias should have worked against. None of those three is enough on its own to flip the verdict, but together they are exactly why this is LOW and not MEDIUM, and why I would not be surprised to publish DISPLACEMENT next quarter if the postings leg turns out to have been right first.",
+          "raw": "VERDICT: AUGMENTATION\nCONFIDENCE: LOW\nCONFIDENCE_BASIS: Corroborating: reabsorption (headline prime-age employment ratio 80.7%, +0.1 12m change, 0.75pt above 2019 reference, rising on the 3-month fast horizon too; layoffs_rate and u6-minus-u3 both running BELOW their historical norm) and exposed_vs_control_jobs (differential -2.29, still attention-level but recovering from -2.46, i.e. not widening, which is the condition the panel's own weighting_rule treats as reallocation rather than displacement). Weakening/refuting: job_postings_spread (leading indicator, occupation-cut; spread widened -3.7 over six months and -1.5 in the latest month alone, with no decomposition available to say whether that is exposed weakening or control strengthening); exposed_vs_control_wages (historical ~0.7pt exposed pay premium has eroded to roughly zero, attention-level at 1.57 sigma, and since exposed employment is falling, composition bias should mechanically inflate this average, not erode it — so the erosion is at minimum unresolved and arguably understates weakness); secondary reabsorption readout long_term_unemployed_share is rising (+3.6pts 12m) and sits just under its attention line on both horizons. Doubt left unmet: signal persistence — the \"recovery\" in the jobs gap rests on the two most recent CES months, which the panel's own revision note flags as the least reliable (preliminary, subject to later benchmark revision), so part of the case for \"not displacement\" rests on the shakiest data point in the whole panel. That is the reason this sits at LOW rather than MEDIUM.\nLOAD_BEARING_PANELS: reabsorption, exposed_vs_control_jobs, exposed_vs_control_wages\nCONFOUNDER: NONE\nOVERTURN_PANEL: exposed_vs_control_jobs\nOVERTURN_FIELD: differential_exposed_minus_control\nOVERTURN_COMPARATOR: at_or_below\nOVERTURN_VALUE: -2.48\nOVERTURN_UNIT: percentage points (YoY growth rate differential, exposed minus control)\nOVERTURN_ALSO_PANEL: reabsorption\nOVERTURN_ALSO_FIELD: headline.change_over_12_months\nOVERTURN_ALSO_COMPARATOR: at_or_below\nOVERTURN_ALSO_VALUE: -0.1\nOVERTURN_BY: 2027-03-09\nOVERTURN_PLAIN: The exposed-vs-control jobs gap crosses its own pre-registered alarm line (-2.48) while the prime-age employment ratio's 12-month change turns negative (at or below -0.1), together showing exposed-specific contraction that the aggregate labor market has stopped absorbing.\nREASONING_LOG:\nPopulation tagging first. Three populations appear throughout: EXPOSED industries (information/professional-business/financial, per CES), CONTROL industries (construction/leisure-hospitality/education-health, per CES), and ECONOMY-WIDE (CPS prime-age ratio, CPS long-term unemployment share, JOLTS hires/quits/layoffs, U-6/U-3, Atlanta Fed wage tracker, productivity, worker income share, AI adoption survey). I have kept these separate throughout and flagged wherever a panel's population limits what it can say.\n\nexposed_vs_control_jobs (ATTRIBUTION, as_of 2026-11): exposed -1.36% YoY, control +0.93% YoY, differential -2.29, up from -2.46 last month, \"recovering over last 4 readings\" per the streak field. Against the preferred fixed pre-2020 baseline this is 1.73 sigma from normal — past the attention line (1) but short of the alarm line (2, at differential -2.48). The panel's own measurement_artifact is explicit that a widening gap is equally consistent with mass displacement and with perfect reallocation (100 exposed jobs cut, 100 absorbed in control, nobody left behind) — the gap cannot distinguish these, and its own weighting_rule says a widening gap only becomes a displacement question once reabsorption is checked. Our gap is not currently widening, which if anything is the more benign case under the panel's own logic. Caveat I must register: CES's \"how this survey revises\" note says the two most recent months are the least reliable and a turn appearing in them may not survive — so the apparent \"recovery\" could itself wash out on revision. I am citing a real number while flagging that it's built on the shakiest part of the series. Named moving sides: exposed industries are genuinely contracting in absolute terms (-1.36%) while control industries are genuinely growing (+0.93%) — this is not a case where only one side is moving.\n\nInversion: the strongest reading under which this panel supports DISPLACEMENT instead is exactly the fragility just noted — a 2-month uptick in a preliminary, soon-to-be-revised series is thin ground for calling anything resolved, and the underlying level (1.73 sigma, attention-band) still represents a genuine, specific contraction in exposed industries that has not actually returned to normal. I take this seriously and it is part of why confidence is LOW, not higher.\n\nreabsorption (as_of 2026-11, survey legs; JOLTS legs as_of 2026-10 — vintage note on the panel flags this explicitly, so I'm using the fresher headline as the decider per its own reading_rule). Headline: prime-age (25-54) employment-population ratio 80.7%, +0.1 over 12 months (rising, which is the \"not deterioration\" direction), 0.75 points above the 2019 reference level, and the 3-month fast horizon (+0.3, also rising) agrees with the headline direction. Deviation from normal is 0.61 (below the attention line of 1) against the preferred fixed baseline — meaning growth is a bit slower than the 2010s norm but not abnormally so. The decomposition's raw employed/population change figures are explicitly contaminated by the January Census control-population rebasing (a real, stated artifact, not noise I am inventing) and the panel tells me to trust the ratio, not the legs' size — I have done that. Secondary readouts: long_term_unemployed_share is 28%, +3.6pts over 12 months, deviation 0.89 (just under attention on both the 12-month and 3-month horizons) — this is the one secondary readout that is genuinely close to flipping, and I'm registering it as a real, if not yet crossed, concern. hires_minus_quits is softening (deviation 0.76, still under attention) — hires 3.4%, quits 2.1%, so hiring is outpacing quitting by a shrinking but still positive margin; I am naming both legs per the \"both_sides_note\" requirement rather than just citing the net. layoffs_rate and the U6-minus-U3 underemployment gap are both running BELOW their historical norm (deviation -1.06 to -1.35), i.e., actively healthy, not just not-deteriorating. Reading layoffs alongside hires per the panel's own reading_rule_with_hires: soft-ish hiring plus low layoffs is closer to a \"frozen\" labor market (fewer entrants replacing exits) than a \"shedding\" one — worth naming as the specific texture of what a decelerating-but-not-falling labor market looks like here, rather than leaving it as an undifferentiated \"holding steady.\"\n\nInversion: the strongest reading under which this panel's healthy numbers would actually support DISPLACEMENT is the one the panel itself volunteers — a level reading is slow to register a fresh turn from a high starting point, and the headline's 12-month change (+0.1) is well below its historical average rise (+0.42), so what looks like health could be early-stage deceleration that hasn't shown up as an outright level decline yet. I take this as a live possibility, not a settled one, and it is part of the reason I am not rating this MEDIUM.\n\nexposed_vs_control_wages (ATTRIBUTION, as_of 2026-11): exposed 3.34% YoY, control 3.42% YoY, differential -0.08, essentially flat and much closer to zero than the historical norm (fixed baseline mean +0.70 in exposed's favor), giving a deviation of 1.57 sigma — attention-level, meaning exposed workers have lost the pay-growth edge they typically carry over control. This is an aggregate industry average over a changing population, and its own measurement_artifact is explicit: since exposed employment is FALLING, a composition story (juniors leaving, skewing the survivors senior) and a genuine pay-weakness story predict the SAME observation, so this panel cannot separate them on its own. Worse for my own verdict: composition bias should mechanically inflate, not erode, the exposed average when junior workers leave — so the fact that the premium eroded despite that upward bias is, if anything, evidence the true underlying pay story is weaker than the headline 3.34% suggests. I am not papering over this: it is the most uncomfortable number for an AUGMENTATION call. individual_wage_growth (COMPOSITION_CONTROL, ECONOMY-WIDE, as_of 2026-09, 3 months old) is the designated cross-check: stayers at 3.5%, switchers at 4.4%, switcher premium 0.9, itself slightly below its own historical norm (deviation -0.72). This is economy-wide and cannot confirm or deny an exposed-specific story, but it does show nothing dramatically anomalous in the broader wage-growth picture, which is mild reassurance that the exposed/control convergence is not part of some sweeping collapse — though I stress this is a population mismatch (economy-wide vs exposed) and I am not pairing its magnitude directly against the industry panel's magnitude, only its shape.\n\nInversion: the strongest AUGMENTATION-side reading of the wage panel (absolute 3.34% growth is still solidly positive, nominal pay is not falling) is real but thin, since the metric that matters for attribution — the differential against control, not the level — has moved into attention territory.\n\njob_postings_spread (ATTRIBUTION, occupation-cut, as_of 2026-11, earliest-moving of the three attribution panels): exposed postings sit 21.2% BELOW their own Feb-2020 level; control postings sit 10% ABOVE theirs — naming both sides rather than only the spread, as required. Spread is -31.2, widened by -3.7 over six months and by roughly -1.5 in the latest month alone (prior -29.7). The panel's own measurement_artifact says the LEVEL is substantially a legacy 2022 interest-rate event and instructs reading the CHANGE, not the level — I have done that, and the change is genuinely further widening, not stabilizing. However, I do not have a decomposition of which leg drove the six-month change: it could be exposed demand continuing to soften, or it could be control-side postings accelerating further (immigration-sensitive labor supply effects on construction/leisure, or housing-cycle effects on construction specifically, are both named in the panel's own caveats as live confounders for the control leg). Absent that decomposition, I am treating this as a real, unresolved caution rather than a vote for displacement — it is the clearest point of tension with the \"gap is recovering\" read from the jobs panel, and per the panel's own role note, postings move first and are the most likely to be right first when they disagree with the others. I am registering this explicitly as an unmet doubt rather than quietly setting it aside.\n\nlabor_productivity (GAINS_TEST, ECONOMY-WIDE, as_of 2026-09, 3 months old / one quarter behind the November attribution panels — noting the vintage gap as required): 2.4%, up slightly from 2.3%, still below the 2.7% \"internet-boom\" line for a second straight quarter. This is context only per its own panel_role: gains showing up would be what augmentation looks like, and they are not showing up at boom pace, but absence of a boom is also consistent with the technology being too new to register. I am not claiming this as positive augmentation evidence — it is neutral, and I say so plainly rather than quietly recruiting it as support.\n\nworker_share_of_income (DESCRIPTIVE, ECONOMY-WIDE, as_of 2026-09): declining for the 8th straight quarter, with the latest 4-quarter decline in the fastest 7% of all such declines on record. This is a real move, but the panel's own notes are explicit that this series has declined for four decades for reasons predating AI, and recessions alone have produced faster 4-quarter drops (2009, 2010) than the current one — so \"faster than usual\" here is a business-cycle-shaped statement, not an AI-shaped one, and the panel is economy-wide regardless. I am setting aside any AI attribution here on the panel's own stated grounds, not merely because its role label tells me to.\n\nai_adoption (DEPLOYMENT_CONTEXT): 24.6% of firms, rising steadily, size-gradient shows adoption concentrated in larger employers (38.7% of firms with 100-249 employees vs 23.2% of 1-4 employee firms) meaning worker exposure is understated by the firm-count headline. This establishes that deployment is real and growing — it removes the objection that there's no AI to point to — but per its own role note it says nothing about whether any firm's adoption cost anyone a job, since it asks about presence of a tool, not whether a role was eliminated, and there is no firm-level link to any layoff series. I am using it only to confirm deployment exists, not as labor evidence.\n\nai_use_automation_vs_augmentation, ai_capability_metr, ai_capability_gdpval_ratings, ai_capability_vs_human_experts: all either DESCRIPTIVE/stale (automation-vs-augmentation split is 15 months old and flat across releases) or explicitly does_not_contribute (the three capability panels measure what models can do against each other or against benchmark tasks, not what happened to any worker). I read them, note the GDPval expert-parity panel is the most persuasive-looking of the three precisely because it has a human baseline, which is exactly why its own role note tells me to be careful rather than to lean on it — a model beating an expert on a benchmark task is not an employer's layoff decision. None of these four move the verdict in either direction.\n\nmacro_regime (CONFOUNDER_CHECK, as_of 2026-12, current): yield curve not inverted (10yr-2yr spread +0.2), real 10-year yield 2.9%, expected inflation 2.1%. Per the panel's own role note, the curve is forward-looking and cannot clear weakness already in the data, so I did not use it to exculpate anything. Instead I ran the contemporaneous test on the control industries as instructed: control job growth (+0.93% YoY) and control wage growth (3.42% YoY) are both healthy, and hands-on postings are 10% above their own 2020 baseline — none of that looks like a control group in a general downturn. This rules out \"ordinary macro slump\" as the explanation for whatever softness exists in exposed industries; it does not, however, resolve whether that exposed-specific softness is displacement or reallocation, which is exactly why I went to the reabsorption panel rather than stopping here. I considered naming a CONFOUNDED verdict around interest-rate sensitivity in exposed industries (financial/real estate, and professional-services' staffing-agency component, both flagged in the panel's own industry-proxy caveat as liable to move on non-AI causes) but rejected it: I have no independent series isolating a current staffing- or rate-driven downturn distinct from the exposed/control split itself, so invoking it would be citing a caveat as if it were a named, corroborated cause, which the instructions warn against. I register the limitation on attribution precision instead of promoting it to a verdict.\n\nNews package: BLS Employment Situation (ground_truth, ECONOMY-WIDE): nonfarm payrolls 159,209k, -6k vs prior month (essentially flat), unemployment 4%. This is one month of preliminary establishment data, noisy, and economy-wide — it does not bear on exposed-vs-control attribution and is broadly consistent with the \"not obviously deteriorating\" read from the reabsorption panel. NY Fed Liberty Street piece on LinkedIn tightness indicators (confounder_depth): title and link only, no figures supplied in the payload, so there is nothing numeric here to test against the series; I am setting it aside as a pointer rather than evidence, which is the honest way to handle a named source with no attached data. Fetch gap on ap_jobs_report: noted, run proceeds anyway; I have no missing-data workaround to apply beyond noting that any AI-attribution framing a wire story might have offered this month is simply absent from what I have, so I am not inferring anything from its absence.\n\nCross-panel observation worth recording: the dashboard's own explicit decision rule for reallocation-vs-displacement (gap widening + reabsorption steady = reallocation, not displacement) is built for a widening gap, and our gap is actually narrowing. That is the single fact doing the most work in tipping this toward AUGMENTATION/\"displacement not started\" rather than DISPLACEMENT — but I want it on record that this tip rests on the least reliable two data points in the exposed_vs_control_jobs series (per CES's own revision caveat), that the earliest-moving attribution panel (postings) is still moving the wrong way without a clean decomposition, and that the wage differential eroded in a direction composition bias should have worked against. None of those three is enough on its own to flip the verdict, but together they are exactly why this is LOW and not MEDIUM, and why I would not be surprised to publish DISPLACEMENT next quarter if the postings leg turns out to have been right first."
+        },
+        "pass2": {
+          "tagLine": "Gap narrows, postings worsen",
+          "notificationLine": "Augmentation call holds; only mover is a productivity revision, still below boom pace.",
+          "publishedNote": "The augmentation reading holds this month: AI-exposed industries are losing jobs relative to other industries, but the broader labor market keeps absorbing those workers rather than leaving them stranded. This call rests mainly on the absence of deterioration, not on positive proof that AI is making anyone more productive — nothing here shows a productivity boom, it mainly shows that feared mass displacement hasn't shown up yet.\n\nAlmost nothing moved since last month's read of the same data. The one number that changed is a backward revision: third-quarter economy-wide productivity growth was revised up from 2.1% to 2.4%, still below the 2.7% pace seen in past technology booms. That's a small correction, not a new signal.\n\nThe strongest support for the augmentation reading is that the gap between job growth in AI-exposed industries and job growth elsewhere has narrowed two months running, from a 2.46-point shortfall to a 2.29-point shortfall, and the share of prime-age adults with jobs is still edging up rather than down, sitting slightly above its pre-pandemic level. Together these say workers are being reabsorbed, not left behind, at least so far.\n\nThe strongest case against it has three parts, and none has resolved. That narrowing jobs gap is built on the two most recently measured months of a series that gets revised more than any other part of it, so the \"recovery\" could wash out. Underneath that, job postings for AI-exposed occupations keep falling further behind postings for hands-on occupations — exposed postings sit 21% below their pre-pandemic level against 10% above for hands-on work, and that spread has widened for six straight months including this one. Postings tend to move before the jobs numbers do, which makes this the series most likely to be right first if the story is turning. And pay growth in exposed industries (3.34%) has now fallen behind pay growth elsewhere (3.42%), reversing the normal pattern — notable because a shrinking industry losing its junior staff first should push its average pay up, not down, so this likely understates how weak exposed-industry pay really is.\n\nThe chart to watch is the postings spread between AI-exposed and hands-on occupations — it moves earliest and is currently the one series telling a different story from the rest.",
+          "fullAnalysis": "The call stays on augmentation this month, and it is worth being clear about what kind of evidence that rests on. This is not a case of augmentation visibly working — there is no surge in productivity or pay to point to. It is a case of displacement not (yet) showing up: AI-exposed industries are shedding jobs relative to the rest of the economy, but the broader labor market keeps absorbing those workers rather than leaving them stranded. The reading rests on the absence of deterioration, not on positive proof that AI is making anyone more productive, and that distinction matters for how much weight to put on it.\n\nAlmost nothing changed in the underlying data this month, because this run and the last one cover the same November reporting period. The only figure that moved is a backward revision: third-quarter economy-wide productivity growth was revised up from 2.1% to 2.4%. That is still below the 2.7% pace that marked past technology-driven productivity booms, so the revision doesn't change the story — productivity gains from AI remain modest and slow to show up, not absent and not accelerating.\n\nThe strongest evidence for the augmentation reading sits in two series. First, the gap between job growth in AI-exposed industries (information, professional and business services, finance) and job growth in less-exposed industries (construction, leisure and hospitality, education and health) has narrowed for two straight months, from a 2.46-point shortfall to a 2.29-point shortfall — exposed industries are still losing jobs at a 1.36% annual pace while the other group is growing jobs at a 0.93% pace, but the gap between them is closing rather than widening. Second, the share of prime-age adults (25 to 54) who are employed — the cleanest available check on whether displaced workers find other jobs — is still rising, not falling, now sitting a touch above its pre-pandemic level. Underneath that headline, hiring is still outpacing quitting, though by a shrinking margin, and layoffs and underemployment are both running below their historical norms. Taken together, that last pair describes a labor market that looks more frozen than fractured: fewer people being hired, but also fewer being laid off, rather than active shedding.\n\nThree things cut against the verdict, and none of them has resolved, so they carry forward with the same weight they had last month. The first is that the \"recovering\" jobs gap is built on the two most recently measured months of a government series that is explicitly least reliable in its newest months — the apparent improvement could be revised away before it is confirmed. The second, and the one most likely to be decisive if this call is wrong, is job postings. Postings for AI-exposed occupations sit 21% below their pre-pandemic level, while postings for hands-on occupations sit 10% above theirs, and that spread has widened for six consecutive months, including this one — the opposite direction from the jobs-gap narrowing. Postings tend to move before actual employment figures do, and there is no way from this data alone to tell whether the widening is driven by continued weakness on the exposed side or acceleration on the hands-on side; it remains an open, unresolved tension with the \"recovery\" story. The third is wages: pay growth in exposed industries (3.34% year over year) has now fallen behind pay growth in less-exposed industries (3.42%), reversing the usual pattern where exposed industries pay more. This matters because if exposed industries are shrinking by losing their most junior, lowest-paid staff first, the people left behind should mechanically pull the average pay figure up, not down — so the fact that the exposed pay edge eroded anyway suggests the underlying weakness in exposed-industry pay is probably greater than the 3.34% figure shows on its face.\n\nThree other checks are worth noting but don't move the needle either way. An economy-wide wage comparison between people who changed jobs (4.4% pay growth) and people who stayed (3.5%) shows nothing unusual, which is mild reassurance that the exposed/control wage story isn't part of a broader collapse — though this is an economy-wide figure being used only to check the shape of the exposed-industry story, not to confirm its size, since the two cover different groups of workers. A separate measure of labor's share of total income has fallen for eight straight quarters at one of the fastest rates on record, but this series has been declining for decades for reasons that predate AI, and past recessions produced faster declines than the current one — so this is a long-run, economy-wide pattern, not a signal specific to AI-exposed workers. And a survey shows AI tool adoption among firms climbing to 24.6%, concentrated in larger employers, which establishes that deployment is real and growing but says nothing about whether any adopting firm actually eliminated a job.\n\nOne alternative explanation was considered and set aside: that the exposed-industry softness is really an interest-rate story, since finance and parts of professional services are rate-sensitive. A direct check on the less-exposed industries — which are not rate-sensitive in the same way — shows them growing jobs, growing pay, and posting more openings than before the pandemic, which rules out an ordinary economy-wide slowdown as the explanation. It does not, on its own, distinguish AI-driven reallocation from AI-driven displacement in the exposed group, which is why the reabsorption data carries the weight it does here.\n\nPut together, the augmentation call holds, but on a thin base: a two-month improvement in the most revision-prone part of one series, next to a postings series moving the opposite way without a clear explanation, and a wage signal that looks worse than it appears on its face. The single chart most likely to move first if this reading is wrong is the postings spread between AI-exposed and hands-on occupations.",
+          "raw": "NOTIFICATION: Augmentation call holds; only mover is a productivity revision, still below boom pace.\n\nTAGLINE: Gap narrows, postings worsen\n\nFULL_ANALYSIS:\nThe call stays on augmentation this month, and it is worth being clear about what kind of evidence that rests on. This is not a case of augmentation visibly working — there is no surge in productivity or pay to point to. It is a case of displacement not (yet) showing up: AI-exposed industries are shedding jobs relative to the rest of the economy, but the broader labor market keeps absorbing those workers rather than leaving them stranded. The reading rests on the absence of deterioration, not on positive proof that AI is making anyone more productive, and that distinction matters for how much weight to put on it.\n\nAlmost nothing changed in the underlying data this month, because this run and the last one cover the same November reporting period. The only figure that moved is a backward revision: third-quarter economy-wide productivity growth was revised up from 2.1% to 2.4%. That is still below the 2.7% pace that marked past technology-driven productivity booms, so the revision doesn't change the story — productivity gains from AI remain modest and slow to show up, not absent and not accelerating.\n\nThe strongest evidence for the augmentation reading sits in two series. First, the gap between job growth in AI-exposed industries (information, professional and business services, finance) and job growth in less-exposed industries (construction, leisure and hospitality, education and health) has narrowed for two straight months, from a 2.46-point shortfall to a 2.29-point shortfall — exposed industries are still losing jobs at a 1.36% annual pace while the other group is growing jobs at a 0.93% pace, but the gap between them is closing rather than widening. Second, the share of prime-age adults (25 to 54) who are employed — the cleanest available check on whether displaced workers find other jobs — is still rising, not falling, now sitting a touch above its pre-pandemic level. Underneath that headline, hiring is still outpacing quitting, though by a shrinking margin, and layoffs and underemployment are both running below their historical norms. Taken together, that last pair describes a labor market that looks more frozen than fractured: fewer people being hired, but also fewer being laid off, rather than active shedding.\n\nThree things cut against the verdict, and none of them has resolved, so they carry forward with the same weight they had last month. The first is that the \"recovering\" jobs gap is built on the two most recently measured months of a government series that is explicitly least reliable in its newest months — the apparent improvement could be revised away before it is confirmed. The second, and the one most likely to be decisive if this call is wrong, is job postings. Postings for AI-exposed occupations sit 21% below their pre-pandemic level, while postings for hands-on occupations sit 10% above theirs, and that spread has widened for six consecutive months, including this one — the opposite direction from the jobs-gap narrowing. Postings tend to move before actual employment figures do, and there is no way from this data alone to tell whether the widening is driven by continued weakness on the exposed side or acceleration on the hands-on side; it remains an open, unresolved tension with the \"recovery\" story. The third is wages: pay growth in exposed industries (3.34% year over year) has now fallen behind pay growth in less-exposed industries (3.42%), reversing the usual pattern where exposed industries pay more. This matters because if exposed industries are shrinking by losing their most junior, lowest-paid staff first, the people left behind should mechanically pull the average pay figure up, not down — so the fact that the exposed pay edge eroded anyway suggests the underlying weakness in exposed-industry pay is probably greater than the 3.34% figure shows on its face.\n\nThree other checks are worth noting but don't move the needle either way. An economy-wide wage comparison between people who changed jobs (4.4% pay growth) and people who stayed (3.5%) shows nothing unusual, which is mild reassurance that the exposed/control wage story isn't part of a broader collapse — though this is an economy-wide figure being used only to check the shape of the exposed-industry story, not to confirm its size, since the two cover different groups of workers. A separate measure of labor's share of total income has fallen for eight straight quarters at one of the fastest rates on record, but this series has been declining for decades for reasons that predate AI, and past recessions produced faster declines than the current one — so this is a long-run, economy-wide pattern, not a signal specific to AI-exposed workers. And a survey shows AI tool adoption among firms climbing to 24.6%, concentrated in larger employers, which establishes that deployment is real and growing but says nothing about whether any adopting firm actually eliminated a job.\n\nOne alternative explanation was considered and set aside: that the exposed-industry softness is really an interest-rate story, since finance and parts of professional services are rate-sensitive. A direct check on the less-exposed industries — which are not rate-sensitive in the same way — shows them growing jobs, growing pay, and posting more openings than before the pandemic, which rules out an ordinary economy-wide slowdown as the explanation. It does not, on its own, distinguish AI-driven reallocation from AI-driven displacement in the exposed group, which is why the reabsorption data carries the weight it does here.\n\nPut together, the augmentation call holds, but on a thin base: a two-month improvement in the most revision-prone part of one series, next to a postings series moving the opposite way without a clear explanation, and a wage signal that looks worse than it appears on its face. The single chart most likely to move first if this reading is wrong is the postings spread between AI-exposed and hands-on occupations.\n\nPUBLISHED_NOTE:\nThe augmentation reading holds this month: AI-exposed industries are losing jobs relative to other industries, but the broader labor market keeps absorbing those workers rather than leaving them stranded. This call rests mainly on the absence of deterioration, not on positive proof that AI is making anyone more productive — nothing here shows a productivity boom, it mainly shows that feared mass displacement hasn't shown up yet.\n\nAlmost nothing moved since last month's read of the same data. The one number that changed is a backward revision: third-quarter economy-wide productivity growth was revised up from 2.1% to 2.4%, still below the 2.7% pace seen in past technology booms. That's a small correction, not a new signal.\n\nThe strongest support for the augmentation reading is that the gap between job growth in AI-exposed industries and job growth elsewhere has narrowed two months running, from a 2.46-point shortfall to a 2.29-point shortfall, and the share of prime-age adults with jobs is still edging up rather than down, sitting slightly above its pre-pandemic level. Together these say workers are being reabsorbed, not left behind, at least so far.\n\nThe strongest case against it has three parts, and none has resolved. That narrowing jobs gap is built on the two most recently measured months of a series that gets revised more than any other part of it, so the \"recovery\" could wash out. Underneath that, job postings for AI-exposed occupations keep falling further behind postings for hands-on occupations — exposed postings sit 21% below their pre-pandemic level against 10% above for hands-on work, and that spread has widened for six straight months including this one. Postings tend to move before the jobs numbers do, which makes this the series most likely to be right first if the story is turning. And pay growth in exposed industries (3.34%) has now fallen behind pay growth elsewhere (3.42%), reversing the normal pattern — notable because a shrinking industry losing its junior staff first should push its average pay up, not down, so this likely understates how weak exposed-industry pay really is.\n\nThe chart to watch is the postings spread between AI-exposed and hands-on occupations — it moves earliest and is currently the one series telling a different story from the rest."
+        }
+      },
+      "usage": {
+        "pass1": {
+          "inputTokens": 43934,
+          "outputTokens": 38017
+        },
+        "pass2": {
+          "inputTokens": 25218,
+          "outputTokens": 9247
+        },
+        "totalInputTokens": 69152,
+        "totalOutputTokens": 47264,
+        "costUsd": 0.916416,
         "rate": {
           "input": 3,
           "output": 15,
