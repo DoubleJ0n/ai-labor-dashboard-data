@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Append-only Analyst timeline. Reset 2026-07-27 when the baseline, the reabsorption axis and the falsifier format all changed; earlier entries were scored against a rolling baseline and are not comparable. Archived under archive/.",
-  "lastRefreshed": "2026-12-12T08:01:18Z",
+  "lastRefreshed": "2026-12-17T20:11:40Z",
   "entries": [
     {
       "date": "2026-06",
@@ -5206,6 +5206,122 @@
         },
         "macro_regime": {
           "value": 0.1,
+          "date": null
+        },
+        "ai_capability_metr": {
+          "value": 186,
+          "date": "Claude Mythos Preview"
+        },
+        "ai_capability_gdpval_ratings": {
+          "value": 1866,
+          "date": "2026-12"
+        },
+        "ai_capability_vs_human_experts": {
+          "value": 70.9,
+          "date": "2025-12"
+        }
+      }
+    },
+    {
+      "date": "2026-11",
+      "runAt": "2026-12-17T20:11:40Z",
+      "loadBearingPanels": [
+        "reabsorption",
+        "exposed_vs_control_jobs",
+        "job_postings_spread"
+      ],
+      "verdict": "AUGMENTATION",
+      "confidence": "LOW",
+      "confidenceBasis": "Corroborating: reabsorption.headline (prime-age EPOP rising +0.1/12mo, +0.3/3mo, level above 2019) and the JOLTS-based layoffs_rate (-1.06 sigma, i.e. low) and hires_minus_quits (roughly flat) — a genuinely different survey (JOLTS, establishment-based) agreeing with the CPS-based headline that nothing is being actively shed. Refuting/unresolved: job_postings_spread (the earliest-moving series) continued widening another 3 points over six months, which is the \"leading indicator pointing the other way\" doubt and is left unresolved rather than explained away; secondary.long_term_unemployed_share is rising toward (not yet past) its attention line; exposed_vs_control_wages is ambiguous because exposed employment is falling, so its own weighting rule says composition and genuine weakness are indistinguishable there. Persistence doubt: the exposed_vs_control_jobs improvement from -2.46 to -2.29 is one CES preliminary month, explicitly the least reliable point on that panel.",
+      "tagLine": "Nothing moved, verdict holds",
+      "notificationLine": "Augmentation holds this month; only AI adoption and rates nudged up, nothing else moved.",
+      "confoundedPathway": null,
+      "namedConfounder": null,
+      "falsifier": {
+        "panel": "reabsorption",
+        "field": "headline.change_over_12_months",
+        "comparator": "at_or_below",
+        "value": -0.1,
+        "unit": "percentage points (25-54 employment-population ratio, 12-month change)",
+        "also": {
+          "panel": "exposed_vs_control_jobs",
+          "field": "differential_exposed_minus_control",
+          "comparator": "at_or_below",
+          "value": -2.48
+        },
+        "by": "2027-03-17",
+        "horizonDays": 90,
+        "scorable": true,
+        "unscorableReason": null
+      },
+      "falsifierPlain": "This reading is wrong if the prime-age employment-population ratio's 12-month change in the reabsorption panel drops to -0.1 points or worse while the exposed-minus-control jobs gap also reaches its own -2.48 alarm line, because that combination is what the panels say displacement (rather than reallocation) looks like.",
+      "dissent": "The analyst read AUGMENTATION from the panels without being shown either mechanical reading, and the rule-based chain reads BREAK with 2 of three differentials firing. Recorded, not resolved: these are different routes through the same data, and neither one overrules the other. The grid in particular turns on a single economy-wide series sitting near zero, so a month's disagreement with it is ordinary rather than a mark against either reading.",
+      "analysis": "The augmentation reading holds this month, and almost nothing moved. This reading rests on the absence of deterioration — no panel shows AI making exposed workers more valuable, only that displacement has not shown up yet. The two panels that changed were minor background indicators (AI adoption among firms ticked up a tenth of a point, the rate environment nudged slightly): neither bears on whether AI is displacing workers, so the verdict is unchanged.\n\nThe strongest support: prime-age employment, the measure built specifically to separate reallocation from real job destruction, has been rising over the past year, not falling, and layoffs are running below normal and still declining. If displacement were underway at scale, this is the slow-moving measure that should be turning down, and it is not.\n\nThe strongest point against: job postings for knowledge work remain about a fifth below their pre-pandemic level while postings for hands-on work sit above theirs, and that gap widened further over the past six months rather than closing. This is the fastest-moving series available and it continues to point the wrong way for this reading. Separately, employment in AI-exposed industries is still shrinking (down 1.36% over the past year) against growth in less-exposed industries (up 0.93%), and the share of unemployed workers out of work long-term has drifted up to 28% over the past year — not yet alarming, but a persistent climb worth tracking.\n\nWhat to watch: the job postings gap between knowledge-work and hands-on occupations, the one most likely to move first if this reading is turning.",
+      "fullAnalysis": "The reading is augmentation: the data continue to look like AI reshuffling which jobs exist rather than eliminating jobs outright. That reading rests on an absence of deterioration — no panel here shows exposed workers becoming more valuable or more productive because of AI. It shows the opposite case, displacement, failing to show up where it would have to.\n\nAlmost nothing changed since last month. Two background panels ticked up slightly: the share of firms using AI in any business function rose from 24.6% to 24.7%, and the interest-rate environment nudged very slightly away from inversion. Neither panel can speak to whether AI is displacing exposed-industry workers, so neither moved the verdict. Every panel that actually bears on the question — the jobs gap, the wage gap, the reabsorption measures, the postings gap — is sitting at the same reading it held last month.\n\nThe strongest evidence for the augmentation reading is the one panel built specifically to tell reallocation apart from genuine job destruction: prime-age employment. The share of 25-to-54-year-olds working has been rising, not falling, over the past year, sits above its own 2019 level, and layoffs are running below their historical norm and still falling. If AI were actively displacing workers at scale, this is the measure that should turn down first among the slow-moving ones, and it has not.\n\nSet against that is the jobs gap itself: employment in AI-exposed industries fell 1.36% over the past year while employment in a matched set of less-exposed industries (construction, hospitality, education and health) rose 0.93%. That gap recovered slightly from a reading one month ago that sat right at the line the dashboard treats as its alarm threshold, but it remains elevated by historical standards. Some of this is probably not about AI at all — the \"exposed\" industry list includes temporary staffing agencies, which weaken in any slowdown, and broadcasting and publishing, which have their own longstanding pressures — and a check against the most rate-sensitive industry in the control group (construction, which is healthy) argues against a general interest-rate story explaining the gap. But the gap has not closed, and the industry classifications behind it are an imperfect proxy worth remembering every time this number is cited.\n\nThe clearest point working against the augmentation reading is hiring intentions. Job postings in knowledge-work occupations sit about a fifth below their pre-pandemic level, while postings in hands-on occupations sit above theirs, and that gap widened further over the past six months rather than closing. This is the fastest-moving series on the dashboard, and it continues to point toward relative softness in knowledge-work hiring intentions. It does not show actual job loss or where displaced workers land — it is a measure of employer intentions, not outcomes — but it is a real and unresolved signal cutting against the reading, not a loose end to wave away.\n\nTwo further wrinkles, smaller but persistent: the share of unemployed workers who have been out of work long-term has drifted up 3.6 points over the past year to 28%, close to but not past the dashboard's own attention line, and worth watching precisely because it is a slow, steady climb rather than a one-month blip. And wages in exposed industries are growing marginally slower than in control industries (3.34% versus 3.42% over the past year) — but because employment in exposed industries is shrinking at the same time, this could reflect genuinely weaker pay or simply a change in who is left working in those industries, and the two cannot be told apart with this data. One of the dashboard's own narrative notes claims this wage gap has been \"drifting toward weakness\" over recent readings, which does not match the actual month-to-month figures supplied (which got less negative, not more) — a contradiction worth flagging rather than smoothing over.\n\nContext, not evidence: economy-wide labor productivity grew 2.4% over the past year, a modest positive figure but below the pace seen in prior technology-adoption booms; it cannot be attributed to AI-exposed industries specifically because it covers the whole economy. The median pay premium for workers who switch jobs over those who stay (4.4% versus 3.5%) is stable and a touch rich by historical standards, suggesting job-switching broadly still pays — but this too is an economy-wide median, blind to anything happening to a minority of displaced exposed workers specifically. None of these numbers should be read alongside the exposed-industry figures as if they described the same workers; they do not.\n\nDeployment keeps widening: 24.7% of firms report using AI in some business function, up from 17.3% a year earlier, with large firms adopting far faster than small ones (48% versus 23%). This confirms AI use is real and growing, but supplies no link between any specific firm's AI adoption and its headcount decisions.\n\nNationally, payrolls were essentially flat last month and unemployment held at 4%, consistent with a quiet aggregate labor market that, on its own, says nothing about exposed versus unexposed industries.\n\nWhat would most clearly overturn this reading: the prime-age employment measure turning down at the same time the exposed-industry jobs gap deepens further. Short of that combination, the softness visible in postings and the slow drift in long-term unemployment are the things to watch, not yet the things that have happened.",
+      "compliance": {
+        "words": 257,
+        "numbers": 3,
+        "lengthBand": "ordinary"
+      },
+      "analysisStats": {
+        "present": true,
+        "words": 881
+      },
+      "mechanicalState": "BREAK",
+      "breadth": 2,
+      "pairedState": {
+        "state": "REALLOCATION",
+        "attributionZ": 1.73,
+        "attributionLabel": "gap wide and holding",
+        "reabsorptionEmploymentFalling": -0.05,
+        "reabsorptionLabel": "aggregate holding"
+      },
+      "pairedStateAgreesWithVerdict": "agrees",
+      "chainAgreesWithVerdict": "diverges",
+      "inputsFingerprint": "60e9dc08dfe90ee9e57833ada66a20ee0936961d8cf356e4c783b0118dceeae0",
+      "keyNumbers": {
+        "jobsDiffPp": -2.2855186726628745,
+        "wagesDiffPp": -0.07552556646669073
+      },
+      "panelHeadlines": {
+        "labor_productivity": {
+          "value": 2.4,
+          "date": "2026-09"
+        },
+        "exposed_vs_control_jobs": {
+          "value": -2.29,
+          "date": "2026-11"
+        },
+        "reabsorption": {
+          "value": null,
+          "date": null
+        },
+        "exposed_vs_control_wages": {
+          "value": -0.08,
+          "date": "2026-11"
+        },
+        "individual_wage_growth": {
+          "value": null,
+          "date": "2026-11"
+        },
+        "job_postings_spread": {
+          "value": -31.8,
+          "date": "2026-12"
+        },
+        "worker_share_of_income": {
+          "value": -1.1,
+          "date": "2026-09"
+        },
+        "ai_adoption": {
+          "value": 24.7,
+          "date": "2026-12"
+        },
+        "ai_use_automation_vs_augmentation": {
+          "value": 43.1,
+          "date": "2025-09-15"
+        },
+        "macro_regime": {
+          "value": 0.2,
           "date": null
         },
         "ai_capability_metr": {
