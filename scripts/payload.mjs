@@ -1102,6 +1102,7 @@ export function votingDifferentialSeries(pool) {
 const HEADLINE_FIELDS = [
   "differential_exposed_minus_control",
   "spread_exposed_minus_control",
+  "youngest_level_gap_percent",
   "change_over_4_quarters",
   "automation_value",
   "yield_curve_10yr_minus_2yr",
@@ -1790,6 +1791,95 @@ export function buildAnalysisPayload(pool, extras = {}) {
           "panel_role forbids. Read the level, the spread and the direction.",
       },
     });
+  }
+
+  // --- Employment by occupational exposure and age (Stanford / ADP) ---
+  //
+  // Added 2026-12-23. The app has drawn this since 2026-11-09 and the analyst had never
+  // been sent it, so every verdict until now was reached without the only headcount panel
+  // cut by OCCUPATION. Every published monthly index goes, both sides, all six ages: the
+  // derived gaps are a convenience and the analyst can recompute or ignore them.
+  //
+  // Absent rather than empty when the snapshot is missing, so it never reads as a zero.
+  {
+    const c = extras.canaries;
+    const months = sorted(c?.months);
+    if (months.length) {
+      const start = ymOf(c.normalizationDate);
+      const col = (f) => months.map((m) => f(m) ?? null);
+      const levelGap = (m, band) => {
+        const s = m?.index?.[band];
+        return s?.exposed != null && s?.control > 0 ? 100 * (s.exposed / s.control - 1) : null;
+      };
+      const last = months[months.length - 1];
+      const latestYm = ymOf(last.date);
+      const yearAgo = months.find((m) => ymOf(m.date) === ymAdd(latestYm, -12));
+      const byAge = c.bands.map((band) => {
+        const now = levelGap(last, band);
+        const then = levelGap(yearAgo, band);
+        return {
+          age_band: band,
+          exposed_index: last.index[band]?.exposed ?? null,
+          control_index: last.index[band]?.control ?? null,
+          level_gap_percent: round2(now),
+          level_gap_percent_12_months_earlier: round2(then),
+          exposed_change_over_12_months_percent: last.yoyChange?.[band]?.exposed ?? null,
+          control_change_over_12_months_percent: last.yoyChange?.[band]?.control ?? null,
+          gap_in_12_month_change_points: last.yoyGap?.[band] ?? null,
+        };
+      });
+      const youngest = byAge.find((b) => b.age_band === c.headlineBand);
+      const oldest = byAge.find((b) => b.age_band === c.comparatorBand);
+      panels.push({
+        panel: "employment_by_exposure_and_age",
+        series_id: "Stanford Digital Economy Lab and ADP Research, Canaries Dashboard: employment index by occupational AI-exposure quintile and age band",
+        display_label: "Young workers in AI-exposed jobs (by occupation, not industry)",
+        panel_role: "ATTRIBUTION",
+        panel_role_note:
+          "Attribution, cut by OCCUPATION and by AGE, where the jobs panel is cut by " +
+          "industry. It compares workers with others of the same age, so it can show " +
+          "whether a gap is specific to AI-exposed occupations and to which ages. It counts " +
+          "people on payrolls at a fixed set of firms: it cannot show whether a gap came " +
+          "from separations or from hiring that did not happen, and it cannot show where " +
+          "anyone went.",
+        unit: `employment index, ${start} = 100 for each side of each age band`,
+        definitions: {
+          exposed: "the two most AI-exposed quintiles of occupations, equal-weight mean",
+          control: "the three least AI-exposed quintiles of occupations, equal-weight mean",
+          level_gap_percent:
+            `exposed index divided by control index, minus one, in percent. Zero by construction ` +
+            `in ${start}. Computed here as a plain ratio; it is not the publisher's regression ` +
+            `estimate, which also controls for firm-level shocks and will differ`,
+          gap_in_12_month_change_points: "the publisher's own 12-month changes, exposed minus control",
+        },
+        // Flat and at full precision, so either can be named in an overturn condition.
+        youngest_level_gap_percent: youngest?.level_gap_percent ?? null,
+        youngest_gap_in_12_month_change_points: youngest?.gap_in_12_month_change_points ?? null,
+        oldest_level_gap_percent: oldest?.level_gap_percent ?? null,
+        latest_date: latestYm,
+        by_age: byAge,
+        // Parallel arrays rather than one object per month: the same numbers in about a
+        // third of the tokens.
+        monthly_index: {
+          how_to_read: "each array lines up with months, oldest first",
+          months: months.map((m) => ymOf(m.date)),
+          by_age: Object.fromEntries(c.bands.map((band) => [band, {
+            exposed: col((m) => m.index[band]?.exposed),
+            control: col((m) => m.index[band]?.control),
+          }])),
+        },
+        how_this_source_works: [
+          "Payroll records from a balanced panel of firms that stayed with ADP for five years, so firms that opened or closed are absent and the sample is not representative of the whole labor market.",
+          "Occupations are weighted equally, not by how many people hold them.",
+          "The five-year window rolls forward each month, so earlier months revise with every release.",
+          "Age bands are ages now, not birth cohorts: the same person moves from one band into the next as the years pass.",
+        ],
+        source_vintage: c.vintage ?? null,
+        history_caveat:
+          `the published series begins ${ymOf(months[0].date)}, so there is no pre-pandemic baseline and no deviation from normal can be given`,
+        threshold: { rule: "no threshold and no trigger line: nothing in this series reaches the fixed 2010-2019 baseline the other lines are drawn against" },
+      });
+    }
   }
 
   // --- Job postings spread (Indeed; both sides) ---

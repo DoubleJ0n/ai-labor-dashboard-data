@@ -191,6 +191,7 @@ const extras = {
   postingsPoints: readJson("data/postings/job_postings.json")?.points ?? [],
   adoptionBySize: readJson("data/adoption/ai_adoption.json")?.bySize ?? null,
   gdpval: readJson("data/gdpval/leaderboard.json") ?? null,
+  canaries: readJson("data/canaries/canaries.json") ?? null,
 };
 const summary = computeDashboardSummary(pool, extras);
 const payload = buildAnalysisPayload(pool, {

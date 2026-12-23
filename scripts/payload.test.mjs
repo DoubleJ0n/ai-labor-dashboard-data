@@ -589,3 +589,32 @@ test("news incentives are named in both directions", async () => {
   assert.match(flat, /incentives, which run BOTH ways/i);
   assert.match(flat, /reason NOT to/i, "the counter-incentive has to be named, not implied");
 });
+
+// --- Employment by exposure and age reaches the analyst (2026-12-23) ----------
+
+test("the analyst is sent every published Canaries reading, unaltered", async () => {
+  const pool = JSON.parse(readFileSync("dashboard-data.json", "utf8"));
+  const canaries = JSON.parse(readFileSync("data/canaries/canaries.json", "utf8"));
+  const { buildAnalysisPayload, panelHeadlines } = await import("./payload.mjs");
+  const panels = buildAnalysisPayload(pool, { canaries });
+  const p = panels.find((x) => x.panel === "employment_by_exposure_and_age");
+  assert.ok(p, "the app draws this panel, so the analyst has to be able to read it");
+  assert.equal(p.panel_role, "ATTRIBUTION");
+  assert.ok(p.panel_role_note);
+
+  canaries.months.forEach((m, i) => {
+    assert.equal(p.monthly_index.months[i], m.date.slice(0, 7));
+    for (const b of canaries.bands) for (const side of ["exposed", "control"]) {
+      assert.equal(p.monthly_index.by_age[b][side][i], m.index[b][side], `${b} ${side} ${m.date}`);
+    }
+  });
+  assert.equal(p.by_age.length, canaries.bands.length);
+  assert.equal(typeof p.youngest_level_gap_percent, "number", "must be usable in an overturn condition");
+  assert.equal(panelHeadlines(panels)[p.panel].value, p.youngest_level_gap_percent);
+
+  // Missing data is an absent panel, never a zero.
+  assert.ok(!buildAnalysisPayload(pool).some((x) => x.panel === p.panel));
+
+  // And the live job actually passes the file in, which is the step that was missing.
+  assert.match(readFileSync("scripts/analysis-refresh.mjs", "utf8"), /canaries: readJson\("data\/canaries\/canaries\.json"\)/);
+});
