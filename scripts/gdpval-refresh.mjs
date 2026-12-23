@@ -177,8 +177,12 @@ if (poolVersion !== GDPVAL_POOL_VERSION) {
 // What remains load-bearing is only the array's own name, and if upstream renames that
 // the size check below still halts the run instead of publishing a half-join.
 const pickerModels = (() => {
-  const at = flat.search(/"slug":"gdpval-aa","initialModels":\s*\[/);
-  if (at === -1) return [];
+  // UPDATE 2026-12-23: upstream dropped the "slug":"gdpval-aa" label beside this array.
+  // Anchor on the array's own name, and refuse to guess if there is ever more than one.
+  const anchors = [...flat.matchAll(/"initialModels":\s*\[/g)];
+  if (anchors.length === 0) return [];
+  if (anchors.length > 1) fail(`${anchors.length} initialModels arrays on the page, expected 1; a human must establish which belongs to gdpval-aa`);
+  const at = anchors[0].index;
   const start = flat.indexOf("[", at);
   // String-aware bracket matching: a model name containing "]" must not end the array.
   let depth = 0, inStr = false, esc = false;
