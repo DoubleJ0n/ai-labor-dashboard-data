@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "source": "METR, Q4 2026 capability update",
+  "sourceUrl": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "published": "2026-11-20",
+  "note": "A different ruler from time_horizons.json: harder tasks, and older models re-estimated. Never merge the two.",
+  "series": [
+    {
+      "key": "combined_p50",
+      "label": "TH1.1 and TH2 combined",
+      "reliabilityPct": 50,
+      "dataUrl": "https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json",
+      "doublingMonths": 3.61,
+      "doublingLow95": 2.08,
+      "doublingHigh95": 4.94,
+      "records": [
+        {
+          "model": "GPT-4o",
+          "lab": "OpenAI",
+          "releaseDate": "2024-05-13",
+          "frontier": true,
+          "horizonMin": 7.11,
+          "ciLowMin": 3.82,
+          "ciHighMin": 13.53
+        },
+        {
+          "model": "o1",
+          "lab": "OpenAI",
+          "releaseDate": "2024-12-05",
+          "frontier": true,
+          "horizonMin": 35.25,
+          "ciLowMin": 15.66,
+          "ciHighMin": 66.07
+        },
+        {
+          "model": "GPT-5",
+          "lab": "OpenAI",
+          "releaseDate": "2025-08-07",
+          "frontier": true,
+          "horizonMin": 180.56,
+          "ciLowMin": 97.88,
+          "ciHighMin": 334.46
+        },
+        {
+          "model": "Claude Opus 4.5",
+          "lab": "Anthropic",
+          "releaseDate": "2025-11-24",
+          "frontier": true,
+          "horizonMin": 275.37,
+          "ciLowMin": 144.68,
+          "ciHighMin": 510.98
+        },
+        {
+          "model": "Claude Opus 4.6",
+          "lab": "Anthropic",
+          "releaseDate": "2026-02-05",
+          "frontier": true,
+          "horizonMin": 384.05,
+          "ciLowMin": 193.38,
+          "ciHighMin": 729.59
+        },
+        {
+          "model": "GPT-5.4",
+          "lab": "OpenAI",
+          "releaseDate": "2026-03-05",
+          "frontier": false,
+          "horizonMin": 356.67,
+          "ciLowMin": 199.46,
+          "ciHighMin": 592.05
+        },
+        {
+          "model": "Claude Opus 4.7",
+          "lab": "Anthropic",
+          "releaseDate": "2026-04-16",
+          "frontier": true,
+          "horizonMin": 502.97,
+          "ciLowMin": 257.94,
+          "ciHighMin": 937.61
+        },
+        {
+          "model": "GPT-5.5",
+          "lab": "OpenAI",
+          "releaseDate": "2026-04-23",
+          "frontier": true,
+          "horizonMin": 664.34,
+          "ciLowMin": 365.9,
+          "ciHighMin": 1116.4
+        },
+        {
+          "model": "Claude Opus 4.8",
+          "lab": "Anthropic",
+          "releaseDate": "2026-05-28",
+          "frontier": true,
+          "horizonMin": 710.61,
+          "ciLowMin": 366.91,
+          "ciHighMin": 1268.14
+        },
+        {
+          "model": "Claude Fable 5",
+          "lab": "Anthropic",
+          "releaseDate": "2026-06-09",
+          "frontier": true,
+          "horizonMin": 934.74,
+          "ciLowMin": 534.84,
+          "ciHighMin": 1939.3
+        },
+        {
+          "model": "GPT-5.6 Sol",
+          "lab": "OpenAI",
+          "releaseDate": "2026-07-09",
+          "frontier": false,
+          "horizonMin": 716.59,
+          "ciLowMin": 393.39,
+          "ciHighMin": 1239.23
+        },
+        {
+          "model": "Claude Opus 5",
+          "lab": "Anthropic",
+          "releaseDate": "2026-07-24",
+          "frontier": true,
+          "horizonMin": 1194.81,
+          "ciLowMin": 566.79,
+          "ciHighMin": 5174.83
+        },
+        {
+          "model": "Claude Fable 5.1",
+          "lab": "Anthropic",
+          "releaseDate": "2026-09-01",
+          "frontier": true,
+          "horizonMin": 1812.89,
+          "ciLowMin": 718.74,
+          "ciHighMin": 18464.1
+        },
+        {
+          "model": "GPT-6 Astra",
+          "lab": "OpenAI",
+          "releaseDate": "2026-09-03",
+          "frontier": true,
+          "horizonMin": 2416.33,
+          "ciLowMin": 791.51,
+          "ciHighMin": 158701
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "lab": "Anthropic",
+          "releaseDate": "2026-09-22",
+          "frontier": false,
+          "horizonMin": 2337.38,
+          "ciLowMin": 714.87,
+          "ciHighMin": 75176.6
+        }
+      ]
+    },
+    {
+      "key": "th2_p80",
+      "label": "TH2, verifiable tasks",
+      "reliabilityPct": 80,
+      "dataUrl": "https://metr.org/assets/images/q4-2026-capability-update/1dfa453dcd603b2d.json",
+      "doublingMonths": 1.63,
+      "doublingLow95": 0.83,
+      "doublingHigh95": 3.84,
+      "records": [
+        {
+          "model": "Claude Opus 4.6",
+          "lab": "Anthropic",
+          "releaseDate": "2026-02-05",
+          "frontier": true,
+          "horizonMin": 11.87,
+          "ciLowMin": 5.66,
+          "ciHighMin": 103.05
+        },
+        {
+          "model": "GPT-5.4",
+          "lab": "OpenAI",
+          "releaseDate": "2026-03-05",
+          "frontier": true,
+          "horizonMin": 20.07,
+          "ciLowMin": 7.23,
+          "ciHighMin": 166.02
+        },
+        {
+          "model": "Claude Opus 4.7",
+          "lab": "Anthropic",
+          "releaseDate": "2026-04-16",
+          "frontier": true,
+          "horizonMin": 37.3,
+          "ciLowMin": 14.59,
+          "ciHighMin": 235.84
+        },
+        {
+          "model": "GPT-5.5",
+          "lab": "OpenAI",
+          "releaseDate": "2026-04-23",
+          "frontier": true,
+          "horizonMin": 99.75,
+          "ciLowMin": 13.13,
+          "ciHighMin": 378.29
+        },
+        {
+          "model": "Claude Opus 4.8",
+          "lab": "Anthropic",
+          "releaseDate": "2026-05-28",
+          "frontier": false,
+          "horizonMin": 55.72,
+          "ciLowMin": 14.92,
+          "ciHighMin": 273.74
+        },
+        {
+          "model": "Claude Fable 5",
+          "lab": "Anthropic",
+          "releaseDate": "2026-06-09",
+          "frontier": true,
+          "horizonMin": 119.27,
+          "ciLowMin": 16.05,
+          "ciHighMin": 550.28
+        },
+        {
+          "model": "GPT-5.6 Sol",
+          "lab": "OpenAI",
+          "releaseDate": "2026-07-09",
+          "frontier": false,
+          "horizonMin": 23.11,
+          "ciLowMin": 16.1,
+          "ciHighMin": 652.58
+        },
+        {
+          "model": "Claude Opus 5",
+          "lab": "Anthropic",
+          "releaseDate": "2026-07-24",
+          "frontier": true,
+          "horizonMin": 180.35,
+          "ciLowMin": 66.45,
+          "ciHighMin": 765.19
+        },
+        {
+          "model": "Claude Fable 5.1",
+          "lab": "Anthropic",
+          "releaseDate": "2026-09-01",
+          "frontier": true,
+          "horizonMin": 189.44,
+          "ciLowMin": 64.78,
+          "ciHighMin": 944.08
+        },
+        {
+          "model": "GPT-6 Astra",
+          "lab": "OpenAI",
+          "releaseDate": "2026-09-03",
+          "frontier": true,
+          "horizonMin": 326.28,
+          "ciLowMin": 60.7,
+          "ciHighMin": 2053.88
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "lab": "Anthropic",
+          "releaseDate": "2026-09-22",
+          "frontier": false,
+          "horizonMin": 182.54,
+          "ciLowMin": 42.85,
+          "ciHighMin": 1377.15
+        }
+      ]
+    }
+  ],
+  "lastRefreshed": "2026-12-23"
+}
