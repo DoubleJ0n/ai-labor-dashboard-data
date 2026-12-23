@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "description": "Each analyst run pre-registers a condition that would overturn it within its horizon; later runs score it. FIRED means the data did what the analyst said would prove it wrong. NOT_FIRED means the horizon passed and it did not, which is weak evidence for the reading, since most falsifiers sit at levels rarely reached. Derived from runs.json; the dissent log is untouched.",
-  "lastRefreshed": "2026-12-17T20:11:40Z",
-  "runs": 46,
+  "lastRefreshed": "2026-12-23T21:02:32Z",
+  "runs": 47,
   "tally": {
     "FIRED": 8,
     "NOT_FIRED": 14,
-    "NOT_YET_DUE": 24,
+    "NOT_YET_DUE": 25,
     "UNCHECKABLE": 0
   },
   "settled": 22,
@@ -22,14 +22,14 @@
     "AUGMENTATION": {
       "FIRED": 2,
       "NOT_FIRED": 8,
-      "NOT_YET_DUE": 21,
+      "NOT_YET_DUE": 22,
       "UNCHECKABLE": 0,
-      "runs": 31
+      "runs": 32
     }
   },
   "streak": {
     "verdict": "AUGMENTATION",
-    "runs": 14,
+    "runs": 15,
     "dataMonths": 3,
     "since": "2026-11-04T21:42:52Z"
   },
@@ -723,6 +723,21 @@
       "observed": null,
       "threshold": null,
       "falsifierPlain": "This reading is wrong if the prime-age employment-population ratio's 12-month change in the reabsorption panel drops to -0.1 points or worse while the exposed-minus-control jobs gap also reaches its own -2.48 alarm line, because that combination is what the panels say displacement (rather than reallocation) looks like.",
+      "flippedFromPriorRun": false
+    },
+    {
+      "runAt": "2026-12-23T21:02:32Z",
+      "dataMonth": "2026-11",
+      "verdict": "AUGMENTATION",
+      "confidence": "LOW",
+      "outcome": "NOT_YET_DUE",
+      "reason": "registered this run",
+      "by": "2027-03-23",
+      "horizonDays": 90,
+      "distanceToThreshold": null,
+      "observed": null,
+      "threshold": null,
+      "falsifierPlain": "This reading is wrong if the prime-age employment ratio's 12-month change turns negative (to -0.1 or below, from +0.1 now) at the same time the exposed-minus-control jobs gap deepens past its own pre-registered -2.48 alarm line, which would mean AI-exposed job losses are no longer being absorbed elsewhere in the economy.",
       "flippedFromPriorRun": false
     }
   ]
