@@ -55,6 +55,11 @@ const OPTIONAL_IDS = [
   // JOLTS by industry (2026-11-09): the hiring-freeze-or-active-cuts grid. Verified
   // in CI before wiring; see config.mjs for the titles. Optional, like the rest.
   ...JOLTS_INDUSTRY_IDS,
+  // AI investment context (2026-12-23): private fixed investment in information
+  // processing equipment and software (BEA table 5.3.5) over nominal GDP. Both are
+  // billions of dollars, SAAR, quarterly. Descriptive: neither votes, gates, nor
+  // reaches the analyst.
+  "A679RC1Q027SBEA", "GDP",
   // macro-regime gate (daily)
   "DFII10", ...MACRO_SPREAD_IDS, "T10YIE",
 ];
@@ -104,7 +109,11 @@ const baselineFetchStart = `${BASELINE_FETCH_START}-01`;
 // A few series need a long history rather than either window above.
 // Worker share: pull the FULL series back to 1947 — the multi-decade decline
 // is itself the story, and the 4-quarter-change baseline wants the depth.
-const LONG_HISTORY = { GDICOMP: "1947-01-01", GDI: "1947-01-01" };
+// Tech investment: 1990 onward, because the dot-com peak is the comparison that matters.
+const LONG_HISTORY = {
+  GDICOMP: "1947-01-01", GDI: "1947-01-01",
+  A679RC1Q027SBEA: "1990-01-01", GDP: "1990-01-01",
+};
 
 const startFor = (id) =>
   LONG_HISTORY[id] ?? (FIXED_BASELINE_IDS.has(id) ? baselineFetchStart : observationStart);

@@ -47,6 +47,21 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+      # METR's Q4 2026 numbers, on a different task suite. Separate file, never merged.
+      - name: Fetch the TH1.1 + TH2 series
+        run: node scripts/metr-suite2-fetch.mjs
+      - name: Commit the TH1.1 + TH2 series
+        run: |
+          git config user.name "pool-refresh-bot"
+          git config user.email "actions@github.com"
+          git add data/metr/time_horizons_suite2.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "metr: TH1.1 + TH2 time horizons"
+            git pull --rebase origin main
+            git push
+          fi
       - name: Open issue on methodology shift, then fail
         if: steps.metr.outputs.status == 'methodology'
         env:
