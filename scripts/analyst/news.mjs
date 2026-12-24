@@ -103,12 +103,19 @@ export function pageParagraphs(html) {
     .filter(Boolean);
 }
 
-/** The policy statement, without the vote and the implementation note. */
+/**
+ * The policy statement itself. The vote has been printed after the statement in some
+ * years and before it in others, so the text is found by what it says: paragraphs around
+ * the one on economic activity, with votes and press-office lines removed.
+ */
 export function fomcText(html) {
   const ps = pageParagraphs(html).filter((p) => p.length > 80);
-  const end = ps.findIndex((p) => /^Voting (for|against)/i.test(p));
-  const out = (end > 0 ? ps.slice(0, end) : []).filter((p) => !/^For release|^For media inquiries/i.test(p));
-  return out.length ? out.join("\n") : null;
+  const end = ps.findIndex((p) => /^(For media inquiries|Implementation Note|Last Update)/i.test(p));
+  const out = (end >= 0 ? ps.slice(0, end) : ps).filter((p) =>
+    !/^Voting (for|against)|^For release|\bvot(e|ed|ing)\b[^.]*\b\d+\s*(-|to)\s*\d+/i.test(p));
+  const anchor = out.findIndex((p) => /economic activity/i.test(p));
+  if (anchor < 0) return null;
+  return out.slice(Math.max(0, anchor - 1), anchor + 6).join("\n");
 }
 
 /** Overall activity and labor markets from the national summary; districts are left out. */
