@@ -57,8 +57,8 @@ const OPTIONAL_IDS = [
   ...JOLTS_INDUSTRY_IDS,
   // AI investment context (2026-12-23): private fixed investment in information
   // processing equipment and software (BEA table 5.3.5) over nominal GDP. Both are
-  // billions of dollars, SAAR, quarterly. Descriptive: neither votes, gates, nor
-  // reaches the analyst.
+  // billions of dollars, SAAR, quarterly. Descriptive: neither votes nor
+  // gates. Sent to the analyst as the technology_investment panel.
   "A679RC1Q027SBEA", "GDP",
   // macro-regime gate (daily)
   "DFII10", ...MACRO_SPREAD_IDS, "T10YIE",

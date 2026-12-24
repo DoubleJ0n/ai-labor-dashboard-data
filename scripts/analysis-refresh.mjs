@@ -382,6 +382,8 @@ const gateView = (panels) =>
       if (p?.panel === "macro_regime") {
         return { panel: p.panel, yield_curve_inverted: p.yield_curve_inverted ?? null };
       }
+      // A new quarter wakes the analyst; the two routine revisions of that quarter do not.
+      if (p?.panel === "technology_investment") return { panel: p.panel, latest_date: p.latest_date ?? null };
       const out = { ...p };
       for (const k of CALENDAR_DERIVED) delete out[k];
       return out;

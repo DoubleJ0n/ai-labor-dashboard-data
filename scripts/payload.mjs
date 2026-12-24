@@ -1103,6 +1103,7 @@ const HEADLINE_FIELDS = [
   "differential_exposed_minus_control",
   "spread_exposed_minus_control",
   "youngest_level_gap_percent",
+  "share_of_gdp_percent",
   "change_over_4_quarters",
   "automation_value",
   "yield_curve_10yr_minus_2yr",
@@ -2008,6 +2009,60 @@ export function buildAnalysisPayload(pool, extras = {}) {
           "Do not treat the absence of a threshold as either reassurance or alarm.",
       },
     });
+  }
+
+  // --- Technology investment (BEA; added 2026-12-23) ---
+  //
+  // The one panel about spending rather than workers. Sent as levels, share and history,
+  // beside adoption, so the analyst can set one against the other. No conversion from
+  // dollars to automation is supplied because none has been measured.
+  {
+    const gdp = new Map((series.GDP ?? []).map((o) => [o.date, o.value]));
+    const pts = sorted(series.A679RC1Q027SBEA)
+      .filter((o) => gdp.get(o.date) > 0)
+      .map((o) => ({ q: quarterEndMonth(o.date), usd: o.value, share: 100 * o.value / gdp.get(o.date) }));
+    if (pts.length) {
+      const last = pts[pts.length - 1];
+      const back = (n) => pts[pts.length - 1 - n] ?? null;
+      const at = (ym) => pts.find((p) => p.q === ym) ?? null;
+      const view = (p) => p && { quarter_ending: p.q, billions_usd_annual_rate: Math.round(p.usd), share_of_gdp_percent: round2(p.share) };
+      const peak2000 = pts.filter((p) => p.q >= "1997-01" && p.q <= "2002-12")
+        .reduce((a, p) => (a == null || p.share > a.share ? p : a), null);
+      panels.push({
+        panel: "technology_investment",
+        series_id: "A679RC1Q027SBEA (private fixed investment in information processing equipment and software) over GDP, BEA via FRED",
+        display_label: "What businesses are spending on the machines",
+        panel_role: "DESCRIPTIVE",
+        panel_role_note:
+          "Descriptive. Reports how much businesses invest in computing equipment and software. " +
+          "It says nothing directly about workers: it cannot show that work was automated, that " +
+          "anyone was displaced, or that the spending was for AI.",
+        unit: "percent of GDP; dollar figures are billions, current prices, seasonally adjusted annual rate",
+        share_of_gdp_percent: round2(last.share),
+        billions_usd_annual_rate: Math.round(last.usd),
+        latest_date: last.q,
+        prior_reading: priorReading(pts.map((p) => [p.q, p.share])),
+        dollar_growth_over_4_quarters_percent: back(4) ? round1(100 * (last.usd / back(4).usd - 1)) : null,
+        reference_points: {
+          one_year_earlier: view(back(4)),
+          quarter_chatgpt_was_released: view(at("2022-12")),
+          highest_share_1997_to_2002: view(peak2000),
+        },
+        what_this_measures: [
+          "All business computing equipment and software, not only AI.",
+          "Data center buildings and power equipment are not included.",
+          "Purchases of imported hardware are counted here and subtracted elsewhere in GDP, so growth here is not growth in GDP of the same size.",
+          "Estimates for a quarter are revised twice in the following two months and again each year.",
+          "No published source measures how much automation a given amount of this spending produces, or after how long.",
+        ],
+        share_of_gdp_history: {
+          how_to_read: "each value lines up with quarters, oldest first",
+          quarters: pts.map((p) => p.q),
+          percent: pts.map((p) => round2(p.share)),
+        },
+        threshold: { rule: "no threshold and no trigger line; this panel votes on nothing" },
+      });
+    }
   }
 
   // --- Worker share of income (Card 2) ---

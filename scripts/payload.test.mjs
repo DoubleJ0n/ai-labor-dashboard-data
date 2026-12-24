@@ -472,6 +472,7 @@ test("only panels that can move a verdict, and only real data, can order a run",
       if (p?.panel === "macro_regime") {
         return { panel: p.panel, yield_curve_inverted: p.yield_curve_inverted ?? null };
       }
+      if (p?.panel === "technology_investment") return { panel: p.panel, latest_date: p.latest_date ?? null };
       const o = { ...p };
       for (const k of CAL) delete o[k];
       return o;
@@ -501,7 +502,7 @@ test("only panels that can move a verdict, and only real data, can order a run",
   assert.notEqual(h(gate(real)), base, "a moved attribution panel must still trigger a run");
 
   // The narrowing is the gate's alone: every panel still travels to the model.
-  assert.equal(panels.length, 13, "the payload the model sees is unchanged by any of this");
+  assert.equal(panels.length, 14, "the payload the model sees is unchanged by any of this");
 });
 
 test("removing the token ceiling did not remove the ability to notice a costly run", async () => {
@@ -617,4 +618,20 @@ test("the analyst is sent every published Canaries reading, unaltered", async ()
 
   // And the live job actually passes the file in, which is the step that was missing.
   assert.match(readFileSync("scripts/analysis-refresh.mjs", "utf8"), /canaries: readJson\("data\/canaries\/canaries\.json"\)/);
+});
+
+test("technology investment is sent as facts, and only a new quarter orders a run", async () => {
+  const pool = JSON.parse(readFileSync("dashboard-data.json", "utf8"));
+  const { buildAnalysisPayload } = await import("./payload.mjs");
+  const p = buildAnalysisPayload(pool).find((x) => x.panel === "technology_investment");
+  const s = pool.fred.series;
+  const inv = s.A679RC1Q027SBEA.at(-1);
+  const gdp = s.GDP.find((o) => o.date === inv.date);
+  assert.ok(Math.abs(p.share_of_gdp_percent - (100 * inv.value) / gdp.value) < 0.006);
+  assert.equal(p.panel_role, "DESCRIPTIVE");
+  assert.match(p.what_this_measures.join(" "), /not only AI/);
+  assert.match(readFileSync("scripts/analysis-refresh.mjs", "utf8"),
+    /panel === "technology_investment"\) return \{ panel: p\.panel, latest_date/);
+  assert.ok(!buildAnalysisPayload({ ...pool, fred: { ...pool.fred, series: { ...s, GDP: [] } } })
+    .some((x) => x.panel === "technology_investment"), "missing data is an absent panel");
 });
