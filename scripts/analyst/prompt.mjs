@@ -388,7 +388,7 @@ OVERTURN_ALSO_COMPARATOR: at_or_below or at_or_above, or NONE
 OVERTURN_ALSO_VALUE: a bare number, or NONE
 OVERTURN_BY: the date ${FALSIFIER_HORIZON_DAYS} days after run_date, which is given at the top of the payload
 OVERTURN_PLAIN: one sentence naming which chart moves first
-EVIDENCE_NOTES:
+EVIDENCE_NOTES: (this label alone on its line, then the notes)
 <Under 1,200 words. For each panel you relied on: the figure and its date, what it
 supports, and the strongest case against that reading. Then the other explanations you
 considered and the evidence against each, the news items you set aside and why, and the
@@ -683,9 +683,13 @@ export function parsePass1(text) {
   };
   const verdict = (grab("VERDICT") ?? "").toUpperCase();
   // Stored as reasoningLog, the key every earlier run already uses.
-  const idx = text.search(/^\s*EVIDENCE_NOTES:\s*$/im);
+  // The label may carry its first words on the same line, or be bolded or spaced
+  // differently. On 2026-12-23 a complete, paid response was thrown away over exactly
+  // that, so the label is matched loosely and everything after it is kept.
+  const NOTES_LABEL = /^[ \t]*[*#_ \t]*EVIDENCE[_ ]NOTES[*_ \t]*:[*_ \t]*/im;
+  const idx = text.search(NOTES_LABEL);
   if (!VERDICT_NAMES.includes(verdict) || idx < 0) return null;
-  const reasoningLog = text.slice(idx).replace(/^\s*EVIDENCE_NOTES:\s*\n?/i, "").trim();
+  const reasoningLog = text.slice(idx).replace(NOTES_LABEL, "").trim();
   if (!reasoningLog) return null;
   // Confidence gates how the verdict is DISPLAYED, so a missing or unparseable
   // rating must not silently become the permissive one. Anything that is not an

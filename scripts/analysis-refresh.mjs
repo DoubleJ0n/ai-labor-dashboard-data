@@ -550,12 +550,13 @@ async function runAnalyst(model) {
   const first = await callModel(await pass1Request(model), "pass1");
   const pass1 = parsePass1(first.text);
   if (!pass1) {
-    throw new Error(`pass 1 output did not parse (model ${model}). First 600 chars:\n${first.text.slice(0, 600)}`);
+    // The whole response: it has been paid for, and 600 characters did not show the cause.
+    throw new Error(`pass 1 output did not parse (model ${model}). Full response:\n${first.text}`);
   }
   const second = await callModel(await pass2Request(model, pass1), "pass2");
   const pass2 = parsePass2(second.text);
   if (!pass2) {
-    throw new Error(`pass 2 output did not parse (model ${model}). First 600 chars:\n${second.text.slice(0, 600)}`);
+    throw new Error(`pass 2 output did not parse (model ${model}). Full response:\n${second.text}`);
   }
   const finishedAt = nowIso();
   const inTok = first.usage.inputTokens + second.usage.inputTokens;

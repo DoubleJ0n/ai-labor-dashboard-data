@@ -226,3 +226,11 @@ Working here.`;
   );
   assert.equal(withBasis.confidenceBasis, "jobs corroborates; postings refutes");
 });
+
+test("the evidence label is found however the model lays it out", () => {
+  for (const label of ["EVIDENCE_NOTES:\nNotes.", "EVIDENCE_NOTES: Notes.", "**EVIDENCE_NOTES:**\nNotes.", "**EVIDENCE NOTES**: Notes.", "EVIDENCE_NOTES:\n\nNotes."]) {
+    const r = parsePass1(`VERDICT: DISPLACEMENT\nCONFIDENCE: LOW\nCONFOUNDER: NONE\n${label}`);
+    assert.equal(r?.reasoningLog, "Notes.", JSON.stringify(label));
+  }
+  assert.equal(parsePass1("VERDICT: DISPLACEMENT\nCONFIDENCE: LOW\n"), null, "missing notes still fail");
+});
