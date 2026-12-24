@@ -487,6 +487,7 @@ if (DRY_RUN) {
   console.log(`panels in payload: ${payload.length}`);
   console.log(`panels that moved: ${changes.panels_that_moved?.length ?? "(first run)"}`);
   console.log(`news sources     : ${news.sources.map((s) => `${s.id}:${s.status}`).join(", ")}`);
+  console.log(`--- news package ---\n${news.text}\n--- end news package ---`);
   console.log(`request keys     : ${Object.keys(body).join(", ")}`);
   console.log(`metadata present : ${Object.prototype.hasOwnProperty.call(body, "metadata")}`);
   console.log(`effort / thinking: ${body.output_config.effort} / ${body.thinking.type}`);

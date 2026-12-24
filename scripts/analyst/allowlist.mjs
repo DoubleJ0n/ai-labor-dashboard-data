@@ -14,6 +14,10 @@
 //  - AP has no RSS; its hub renders article links server-side -> best-effort scrape.
 //  - NY Fed Liberty Street exposes a clean RSS feed; Atlanta Fed macroblog RSS
 //    responds but is sparse -> optional-per-month.
+//  - Two Federal Reserve Board publications added 2026-12-23, at the maintainer's
+//    request, for large outside events (a war, an oil shock) named by an official body
+//    rather than a columnist. Read as text, not headlines. They change what the analyst
+//    knows about, not what it may do with news.
 
 export const ALLOWLIST = [
   {
@@ -48,6 +52,22 @@ export const ALLOWLIST = [
     url: "https://www.atlantafed.org/rss/macroblog",
     optional: true,
     note: "Second Fed regional research feed; sparse, treated as optional-per-month.",
+  },
+  {
+    id: "fomc_statement",
+    role: "official_context",
+    label: "Federal Reserve, latest FOMC statement",
+    mechanism: "fomc_statement",
+    url: "https://www.federalreserve.gov/feeds/press_monetary.xml",
+    note: "The committee's own account of the economy and the risks to it, about eight times a year.",
+  },
+  {
+    id: "beige_book",
+    role: "official_context",
+    label: "Federal Reserve Beige Book, national summary (what business contacts told the Fed)",
+    mechanism: "beige_book",
+    url: "https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm",
+    note: "Overall activity and labor markets. Reported by Fed staff, but the source is what employers say.",
   },
 ];
 

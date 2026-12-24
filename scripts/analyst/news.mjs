@@ -89,6 +89,70 @@ function extractRssItems(xml, nowMs, max = 4) {
   return out;
 }
 
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "-", mdash: "-", rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"' };
+
+/** The paragraphs of an HTML page as plain text, headings included on their own line. */
+export function pageParagraphs(html) {
+  const body = html.replace(/<(script|style|nav|header|footer)\b[\s\S]*?<\/\1>/gi, " ");
+  return [...body.matchAll(/<(p|h[2-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .map((m) => m[2].replace(/<[^>]*>/g, " ")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+      .replace(/&([a-z]+);/gi, (all, n) => ENTITIES[n.toLowerCase()] ?? all)
+      .replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+/** The policy statement, without the vote and the implementation note. */
+export function fomcText(html) {
+  const ps = pageParagraphs(html).filter((p) => p.length > 80);
+  const end = ps.findIndex((p) => /^Voting (for|against)/i.test(p));
+  const out = (end > 0 ? ps.slice(0, end) : []).filter((p) => !/^For release|^For media inquiries/i.test(p));
+  return out.length ? out.join("\n") : null;
+}
+
+/** Overall activity and labor markets from the national summary; districts are left out. */
+export function beigeBookText(html) {
+  const ps = pageParagraphs(html);
+  const section = (name) => {
+    const i = ps.findIndex((p) => p.toLowerCase().startsWith(name));
+    if (i < 0) return null;
+    // The heading is either its own element or a bold run at the start of the paragraph.
+    const text = ps[i].length > name.length + 40 ? ps[i] : ps[i + 1];
+    return text && text.length > 80 ? text : null;
+  };
+  const parts = [["Overall activity", section("overall economic activity")], ["Labor markets", section("labor markets")]]
+    .filter(([, t]) => t).map(([h, t]) => `${h}: ${t}`);
+  return parts.length === 2 ? parts.join("\n") : null;
+}
+
+const FED = "https://www.federalreserve.gov";
+
+/** Follow a Fed index to its newest document. Returns { text, date, url } or { error }. */
+async function fedDocument(src, indexBody) {
+  let url = null;
+  let date = null;
+  if (src.mechanism === "fomc_statement") {
+    const item = [...indexBody.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map((m) => m[1])
+      .find((it) => /issues FOMC statement/i.test(it));
+    url = item?.match(/https:\/\/www\.federalreserve\.gov\/newsevents\/pressreleases\/monetary(\d{8})\w*\.htm/);
+    date = url ? `${url[1].slice(0, 4)}-${url[1].slice(4, 6)}-${url[1].slice(6)}` : null;
+    url = url?.[0] ?? null;
+  } else {
+    const found = [...indexBody.matchAll(/\/monetarypolicy\/beigebook(\d{6})(?:-summary)?\.htm/g)]
+      .sort((a, b) => b[1].localeCompare(a[1]))[0];
+    if (found) {
+      url = `${FED}/monetarypolicy/beigebook${found[1]}-summary.htm`;
+      date = `${found[1].slice(0, 4)}-${found[1].slice(4)}`;
+    }
+  }
+  if (!url) return { error: "no document link found on the index page" };
+  const r = await fetchText(url);
+  if (!r.ok) return { error: r.error };
+  const text = src.mechanism === "fomc_statement" ? fomcText(r.body) : beigeBookText(r.body);
+  return text ? { text: text.slice(0, 5000), date, url } : { error: "document layout not recognised" };
+}
+
 /**
  * Build the monthly news package. Returns { text, sources, dataMonth }.
  * @param {object} pool the loaded data pool (for BLS-from-pool)
@@ -110,6 +174,16 @@ export async function assembleNews(pool, nowMs) {
     const r = await fetchText(src.url);
     if (!r.ok) {
       sources.push({ id: src.id, role: src.role, status: "failed", note: r.error });
+      continue;
+    }
+    if (src.role === "official_context") {
+      const doc = await fedDocument(src, r.body);
+      if (doc.error) {
+        sources.push({ id: src.id, role: src.role, status: "failed", note: doc.error });
+        continue;
+      }
+      sources.push({ id: src.id, role: src.role, status: "fetched", note: `dated ${doc.date}` });
+      blocks.push(`[${src.label} — ${src.role}, dated ${doc.date}] (${doc.url})\n${doc.text}`);
       continue;
     }
     let items = [];
