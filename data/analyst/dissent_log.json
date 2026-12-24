@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Append-only Analyst timeline. Reset 2026-07-27 when the baseline, the reabsorption axis and the falsifier format all changed; earlier entries were scored against a rolling baseline and are not comparable. Archived under archive/.",
-  "lastRefreshed": "2026-12-23T21:02:32Z",
+  "lastRefreshed": "2026-12-24T01:01:25Z",
   "entries": [
     {
       "date": "2026-06",
@@ -5423,6 +5423,130 @@
         "job_postings_spread": {
           "value": -31.8,
           "date": "2026-12"
+        },
+        "worker_share_of_income": {
+          "value": -1.1,
+          "date": "2026-09"
+        },
+        "ai_adoption": {
+          "value": 24.7,
+          "date": "2026-12"
+        },
+        "ai_use_automation_vs_augmentation": {
+          "value": 43.1,
+          "date": "2025-09-15"
+        },
+        "macro_regime": {
+          "value": 0.2,
+          "date": null
+        },
+        "ai_capability_metr": {
+          "value": 186,
+          "date": "Claude Mythos Preview"
+        },
+        "ai_capability_gdpval_ratings": {
+          "value": 1866,
+          "date": "2026-12"
+        },
+        "ai_capability_vs_human_experts": {
+          "value": 70.9,
+          "date": "2025-12"
+        }
+      }
+    },
+    {
+      "date": "2026-11",
+      "runAt": "2026-12-24T01:01:25Z",
+      "loadBearingPanels": [
+        "employment_by_exposure_and_age",
+        "exposed_vs_control_jobs",
+        "reabsorption"
+      ],
+      "verdict": "DISPLACEMENT",
+      "confidence": "LOW",
+      "confidenceBasis": "Corroborating: employment_by_exposure_and_age (youngest_level_gap_percent -17.81%, worsening from -15.64% a year ago, a genuinely different occupation+age cut from CES); exposed_vs_control_jobs (differential -2.29, past attention line). Refuting/weak: reabsorption headline (+0.1 12m, above 2019 level, layoffs and underemployment both improving) and the fact that the CES-based jobs/wages gaps are actually narrowing over the last 4 readings, not widening. Doubt left unresolved: the earliest-moving indicator, job_postings_spread, shows no fresh deterioration (change -3 over 6 months, inside its own noise band), so the thing that should move first if displacement were accelerating has not moved; and the only genuinely independent source (ADP/Stanford) disagrees in trend direction with the CES-based attribution panels, which are recovering. That non-agreement across sources is the main reason this sits at LOW rather than MEDIUM.",
+      "tagLine": "Youngest workers, widening gap",
+      "notificationLine": "Displacement call: young workers in AI-exposed jobs 17.8% behind peers, gap still widening.",
+      "confoundedPathway": null,
+      "namedConfounder": null,
+      "falsifier": {
+        "panel": "employment_by_exposure_and_age",
+        "field": "youngest_level_gap_percent",
+        "comparator": "at_or_above",
+        "value": -16,
+        "unit": "percent (exposed-vs-control index ratio, 22-25 age band)",
+        "also": {
+          "panel": "exposed_vs_control_jobs",
+          "field": "control_value",
+          "comparator": "at_or_above",
+          "value": 0.5
+        },
+        "by": "2027-03-24",
+        "horizonDays": 90,
+        "scorable": true,
+        "unscorableReason": null
+      },
+      "falsifierPlain": "The youngest-worker exposed-vs-control employment gap (employment_by_exposure_and_age) would have to narrow back to -16% or better while control-industry job growth (exposed_vs_control_jobs) stays at or above 0.5% year-over-year, ruling out a general slump explaining the improvement.",
+      "dissent": "The analyst read DISPLACEMENT from the panels without being shown either mechanical reading, and the four-corner grid places this month at REALLOCATION (gap wide and holding, aggregate holding). Recorded, not resolved: these are different routes through the same data, and neither one overrules the other. The grid in particular turns on a single economy-wide series sitting near zero, so a month's disagreement with it is ordinary rather than a mark against either reading.",
+      "analysis": "This month's reading is displacement: entry-level workers in AI-exposed jobs are falling behind their same-age peers, and that gap has been widening most of the year. But it is a narrow, cohort-specific finding, not evidence of a broad hiring slowdown, and the note below explains both sides plainly.\n\nWhat's new: no existing panel moved since the last update - unemployment, layoffs, postings and wages are all where they were a month ago. What changed is that a new panel joined the dashboard this month, tracking employment by age within AI-exposed versus non-exposed occupations. It is this new panel, not fresh deterioration in the familiar numbers, that drove the flip from last month's augmentation reading to this month's displacement reading.\n\nThe strongest evidence for displacement: workers aged 22-25 in the most AI-exposed occupations are now 17.8% behind same-age workers in occupations AI has barely touched, up from a 15.6% gap a year ago. This has drifted wider most months this year and sits near its worst point, not a one-month blip. Workers 50 and older in the same exposed occupations show no such gap; some sit slightly ahead of their peers. A gap concentrated at entry level and absent above it is the shape you'd expect if AI were taking over the easiest junior work first.\n\nThe strongest evidence against reading this as broad: the employment rate for prime-age workers economy-wide, ages 25-54 across all industries, is still rising over the past year, not falling - the opposite of what a real slowdown would show, and a much larger, different population than the 22-25 exposed-industry group the displacement call rests on. Layoffs and underemployment, measured the same economy-wide way, have also been improving. Hiring across all ages in AI-exposed industries versus non-exposed industries actually improved last month rather than worsening, which cuts against an accelerating story. And young workers in the control group - same age, non-exposed occupations - also lost ground over the past year, so at least part of this could be an ordinary \"last hired, first frozen\" entry-level effect in a market that's gone cold on new workers generally, not something specific to AI. The AI-exposed group's decline is substantially larger than the control group's, which argues against a purely generic explanation, but does not rule it out. Separately, pay in AI-exposed industries is barely behind pay elsewhere, but because employment there is shrinking, that could just reflect who's left on payroll rather than a real pay effect - the wage data doesn't confirm or deny either reading this month.\n\nWhat to watch: the employment-by-exposure-and-age panel, specifically whether the youngest-cohort gap keeps widening or starts to close.",
+      "fullAnalysis": "The reading this month is displacement, reversing last month's augmentation call. But the reversal needs a careful explanation, because almost nothing in the familiar, economy-wide numbers moved. Unemployment, layoffs, job postings, and the broad measure of whether laid-off workers are finding new jobs are all sitting where they were a month ago. What changed is that a new panel joined the dashboard this month, tracking employment by age group within AI-exposed occupations versus comparable non-exposed occupations. That new panel is the entire basis for the flip, and a reader should know that going in.\n\nThe new panel shows this: workers aged 22 to 25 in the two occupation groups most exposed to AI are now 17.8% behind same-age workers in occupations AI has barely touched. A year ago that gap was 15.6%. This has not been a one-month move - tracking the same measure back across the year, the gap has drifted wider most months, and the current reading sits near the worst point of the past twelve months, not at a sudden spike. Workers 50 and older in the same AI-exposed occupations show no such pattern; if anything they sit slightly ahead of their control-group counterparts. A gap concentrated at the entry level and absent higher up the age ladder is the shape you would expect if AI were displacing the easiest, most routine junior work first, while leaving experienced workers alone.\n\nThat is the strongest case for displacement. The strongest case against reading it as broad or accelerating is threefold. First, the economy-wide employment rate for prime-age workers, 25 to 54, across all industries, is still rising over the past year, not falling - which is the opposite of what a real labor-market deterioration would produce. This is a different and much larger population than the 22-to-25, AI-exposed-industry group the displacement call rests on, and one holding up does not cancel the other moving; they simply describe different workers. Layoffs and underemployment, measured the same economy-wide way, have also been improving, not worsening. Second, the broader measure of hiring across all ages in AI-exposed industries versus non-exposed industries actually narrowed last month rather than widening: exposed industries' job growth was less negative in the most recent month than the month before. An accelerating displacement story should show that gap getting worse, not better. Third, young workers in the control group - same age, occupations AI has barely touched - also lost ground over the past year. That raises a plainer possibility: that at least part of what the new panel is showing is an ordinary \"last hired, first frozen\" pattern for entry-level workers generally, not something specific to AI. The AI-exposed group's decline is substantially larger than the control group's, which argues against this being purely a generic entry-level slump, but it does not rule it out.\n\nTwo further qualifications matter. The new panel draws on payroll data from a set of continuously operating firms, so it does not capture workers at companies that have entered or exited, and it tracks current age, not the same workers followed over time - both of which limit how literally the 17.8% figure should be read as \"this generation is falling behind,\" as opposed to \"this is what the current mix of surviving, continuously-reporting employers shows.\" Separately, pay in AI-exposed industries is only barely behind pay in non-exposed industries this month, but because employment in those industries is shrinking, it is impossible to tell whether that reflects a real pay effect or simply that more senior, higher-paid workers are the ones left on payroll. The wage data neither supports nor undercuts the displacement reading this month.\n\nTwo alternative explanations were considered and set aside. A general economic slowdown would be expected to show up as weaker hiring everywhere, not just in AI-exposed industries - but hiring in non-exposed industries is still comfortably growing, which is the direct test a slump would have to fail, and it did not. The 2023 media and entertainment strikes, which have previously distorted this kind of industry comparison, are now too old to explain a gap that is still live in late 2026.\n\nThe condition that would overturn this reading: the youngest-worker employment gap would need to narrow back to within 16 percentage points of parity, while job growth in non-exposed industries stays at least where it is now - that second part matters because an improvement driven by non-exposed industries slowing down would not be a real recovery for young AI-exposed workers, it would just be the comparison point getting worse.",
+      "compliance": {
+        "words": 439,
+        "numbers": 9,
+        "lengthBand": "ordinary"
+      },
+      "analysisStats": {
+        "present": true,
+        "words": 756
+      },
+      "mechanicalState": "BREAK",
+      "breadth": 2,
+      "pairedState": {
+        "state": "REALLOCATION",
+        "attributionZ": 1.73,
+        "attributionLabel": "gap wide and holding",
+        "reabsorptionEmploymentFalling": -0.05,
+        "reabsorptionLabel": "aggregate holding"
+      },
+      "pairedStateAgreesWithVerdict": "diverges",
+      "chainAgreesWithVerdict": "agrees",
+      "inputsFingerprint": "00796aba5c94eb9fd8b13683673da764aa5a5d6f83aaca7dc4cb400f619fadc8",
+      "keyNumbers": {
+        "jobsDiffPp": -2.2855186726628745,
+        "wagesDiffPp": -0.07552556646669073
+      },
+      "panelHeadlines": {
+        "labor_productivity": {
+          "value": 2.4,
+          "date": "2026-09"
+        },
+        "exposed_vs_control_jobs": {
+          "value": -2.29,
+          "date": "2026-11"
+        },
+        "reabsorption": {
+          "value": null,
+          "date": null
+        },
+        "exposed_vs_control_wages": {
+          "value": -0.08,
+          "date": "2026-11"
+        },
+        "individual_wage_growth": {
+          "value": null,
+          "date": "2026-11"
+        },
+        "employment_by_exposure_and_age": {
+          "value": -17.81,
+          "date": "2026-11"
+        },
+        "job_postings_spread": {
+          "value": -31.8,
+          "date": "2026-12"
+        },
+        "technology_investment": {
+          "value": 5.38,
+          "date": "2026-09"
         },
         "worker_share_of_income": {
           "value": -1.1,
