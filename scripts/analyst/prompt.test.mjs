@@ -140,7 +140,7 @@ test("analysis stats report absence without throwing", () => {
   assert.equal(analysisCompliance("one two three").words, 3);
 });
 
-test("pass 1 still requires a verdict and a reasoning log", () => {
+test("pass 1 still requires a verdict and evidence notes", () => {
   const ok = `VERDICT: AUGMENTATION
 CONFOUNDER: NONE
 FALSIFIER_PANEL: exposed_vs_control_jobs
@@ -148,7 +148,7 @@ FALSIFIER_DIRECTION: falls
 FALSIFIER_MAGNITUDE: -4.0 points
 FALSIFIER_BY: 2026-10-24
 FALSIFIER_PLAIN: the jobs chart moves first
-REASONING_LOG:
+EVIDENCE_NOTES:
 Working here.`;
   const r = parsePass1(ok);
   assert.equal(r.verdict, "AUGMENTATION");
@@ -170,7 +170,7 @@ OVERTURN_FIELD: headline.change_over_12_months
 OVERTURN_COMPARATOR: at_or_above
 OVERTURN_VALUE: 0
 OVERTURN_BY: 2026-10-27
-REASONING_LOG:
+EVIDENCE_NOTES:
 Working here.`;
 
   const withList = base.replace(
@@ -201,7 +201,7 @@ FALSIFIER_COMPARATOR: at_or_above
 FALSIFIER_VALUE: -1.5
 FALSIFIER_BY: 2026-10-24
 FALSIFIER_PLAIN: the jobs chart moves first
-REASONING_LOG:
+EVIDENCE_NOTES:
 Working here.`;
 
   // The rating gates how the verdict is DISPLAYED: HIGH shows red, LOW caps at

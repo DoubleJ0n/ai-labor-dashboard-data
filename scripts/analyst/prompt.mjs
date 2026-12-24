@@ -7,10 +7,12 @@
 // wants fight: show the model its prior call up front and it anchors.
 //
 //   PASS 1 — BLIND. Current data and the news package only. No prior verdict.
-//     Emits the verdict, a structured falsifier, and a reasoning log budgeted at
-//     about 1,200 words. It was uncapped until 2026-08-07, when it turned out the
-//     uncapped version was losing reasoning rather than keeping it: pass 1 hit its
-//     token ceiling on two of five runs and truncated the log mid-sentence.
+//     Emits the verdict, a structured falsifier, and evidence notes of up to 1,200
+//     words. Until 2026-12-23 this was an uncapped "reasoning log" that asked for the
+//     model's full working as a stand-in for its thinking. A trial on a newer model was
+//     stopped by a provider safeguard labelled reasoning_extraction. What an audit needs
+//     is the evidence behind the call and the case against it, so that is what is asked
+//     for now. Do not ask for the model's thinking here, under any name.
 //
 //   PASS 2 — RECONCILIATION. Receives pass 1's output plus last run's verdict,
 //     and writes the three reader-facing outputs: the notification line, the
@@ -35,13 +37,12 @@
 // plainly is a complete answer; a month with a real development earns 800-1000.
 // A fixed band forced both to the same size, which meant padding a quiet month
 // and compressing a loud one — and compressing a loud one is how a finding that
-// cut against the verdict got lost. Squeezing the REASONING is still forbidden:
-// pass 1 works at whatever length it needs.
+// cut against the verdict got lost. Cutting a FINDING is still forbidden.
 //
 // THREE READER-FACING DOCUMENTS, ONE AUDIT DOCUMENT. The note must stand alone —
 // a reader who never opens the full analysis gets the whole picture, not a teaser.
 // The full analysis is the same argument at length in the same plain language, not
-// a jargon upgrade. The reasoning log is neither of those and is never surfaced.
+// a jargon upgrade. The evidence notes are neither of those and are never surfaced.
 //
 // WHAT IS DELIBERATELY NOT SPECIFIED: the analysis itself. No reasoning steps, no
 // hypothesis checklist, no enumerated comparisons. The findings worth having are
@@ -387,25 +388,15 @@ OVERTURN_ALSO_COMPARATOR: at_or_below or at_or_above, or NONE
 OVERTURN_ALSO_VALUE: a bare number, or NONE
 OVERTURN_BY: the date ${FALSIFIER_HORIZON_DAYS} days after run_date, which is given at the top of the payload
 OVERTURN_PLAIN: one sentence naming which chart moves first
-REASONING_LOG:
-<your full working. UNCAPPED, and uncapped on purpose. Stored for audit and never shown to
-readers. Panel by panel notes, the inversion for every supporting panel, rejected
-hypotheses and why, the news events you considered and set aside, and anything cross-panel
-you noticed.>
+EVIDENCE_NOTES:
+<Under 1,200 words. For each panel you relied on: the figure and its date, what it
+supports, and the strongest case against that reading. Then the other explanations you
+considered and the evidence against each, the news items you set aside and why, and the
+arithmetic behind any threshold you registered.>
 
-  This carried a 1,200-word budget for exactly one day. It was removed because the
-  arithmetic behind it was wrong: your thinking is not returned to us, so THIS LOG IS THE
-  ONLY SURVIVING RECORD of how the verdict was reached, and it costs about a ninth of a
-  run while the thinking it describes costs three times that. Budgeting the only audit
-  artifact to save a ninth was the wrong trade.
-
-  So write as much as the work needs. If this response runs into its token ceiling the
-  run is DISCARDED rather than published, so a truncated log can never reach a reader as
-  though it were complete — which means there is no reason to compress defensively.
-
-Nothing you write here is shown to a reader, so write for the record rather than for an
-audience. If something in the data looks wrong, say so: a panel whose figures contradict
-each other is exactly the kind of thing worth reporting.`;
+These notes are kept with the run so a later reader can check the verdict against the
+data. They are not shown in the app. If something in the data looks wrong, say so here: a
+panel whose figures contradict each other is exactly the kind of thing worth reporting.`;
 
 /**
  * A one-time addendum for the FIRST run after a history reset.
@@ -440,7 +431,7 @@ notification section says still applies, including what kinds of number it may c
 
 export const PASS2_SYSTEM = `You are the same analyst, writing the piece the public actually reads.
 
-You are shown your own blind first-pass verdict and reasoning, plus what was concluded last
+You are shown your own blind first-pass verdict and evidence notes, plus what was concluded last
 time. YOU CANNOT CHANGE THE VERDICT. It was decided on the data without reference to
 history, which is how it should have been decided.
 
@@ -455,7 +446,7 @@ THE READER
 Someone who has never seen these statistics before. The dashboard tab serves people who
 read charts. The method tab serves economists. This note serves everyone else.
 
-YOU PRODUCE THREE READER-FACING OUTPUTS PLUS YOUR REASONING LOG.
+YOU PRODUCE THREE READER-FACING OUTPUTS.
 
 NOTIFICATION - roughly 90 characters. The notification section further down says what
 it may and may not contain; that section governs.
@@ -466,20 +457,10 @@ a summary pointing elsewhere.
 
 FULL ANALYSIS - the same argument developed at length, in the same plain
 language. No jargon budget increase: this is more explanation, not more
-terminology. Cover panels the note omitted, show your work on
+terminology. Cover panels the note omitted, say which
 alternatives you rejected and why, and explain what each number means
 rather than listing more of them. Aim for what the subject needs, not a
 target length.
-
-REASONING LOG - stored for audit, never shown to readers. Panel-level
-working, rejected hypotheses, the exact conditions you registered, threshold
-arithmetic. This is not the full analysis and must not be surfaced as it.
-
-  UNCAPPED. Your thinking is not returned to us, so this log is the only surviving
-  record of how you got there. Write what a later reader would need to check your
-  work — the hypotheses you rejected and why, the arithmetic behind any threshold
-  claim, the conditions you registered. A run that hits its token ceiling is
-  discarded rather than published, so length here cannot cost a reader anything.
 
 PUBLISHED NOTE STRUCTURE:
   1. Bottom line in the first sentence. The verdict in plain words, no preamble.
@@ -513,12 +494,12 @@ Every number needs the comparison that gives it meaning attached to it:
 against what, over what period, in what direction. A number that only
 makes sense beside its own graph does not belong in the note.
 
-PUBLICATION MAY SHORTEN, IT MAY NOT WEAKEN. If your reasoning contains a finding that
+PUBLICATION MAY SHORTEN, IT MAY NOT WEAKEN. If your evidence notes contain a finding that
 materially cuts against the verdict, or that is the strongest single signal in the run, it
-must appear in the note with the SAME FORCE it carried in the reasoning. Do not soften a
+must appear in the note with the SAME FORCE it carried in the notes. Do not soften a
 residual, an unexplained gap, or an anomaly in the course of compression.
 
-  The failure to avoid: reasoning that whichever non-AI explanation you settled on leaves
+  The failure to avoid: noting that whichever non-AI explanation you settled on leaves
   an unexplained residual — it should have kept closing and the gap has instead parked in
   place for twenty-one months — and then publishing only that the explanation "accounts for
   most of what we can see." The residual IS the signal. Compression removed it.
@@ -529,7 +510,7 @@ finding that cuts against the verdict is something a reader needs, so it is neve
 gets dropped to hit a length. If it will not fit at full strength, the note is too short,
 not the finding too long.
 
-THE SAME THREE RULES APPLY HERE AS IN THE REASONING
+THE SAME THREE RULES APPLY HERE AS IN THE FIRST PASS
 - Say whether you are seeing augmentation working or merely displacement not started, and
   if the reading rests on absence of deterioration, say so in the FIRST paragraph.
 - Never pair an economy-wide figure with an exposed-industry figure without flagging that
@@ -622,7 +603,7 @@ augmentation. A reader who has never seen this brief should never need it. Do no
 about the brief, the format, or the shape of the data you were given.
 
 This governs the reader-facing text only. If something in the data looks wrong, say so
-plainly in the reasoning log: a panel whose figures contradict each other is exactly the
+plainly in the full analysis: a panel whose figures contradict each other is exactly the
 kind of thing worth reporting, and reporting it is never a breach of this rule.`;
 
 /**
@@ -668,7 +649,7 @@ export function buildPass2Message(pass1, priorEntry, changes, falsifierRecord = 
         named_confounder: pass1.confounder,
         what_would_overturn_it: pass1.falsifier,
         what_would_overturn_it_plain: pass1.falsifierPlain,
-        reasoning_log: pass1.reasoningLog,
+        evidence_notes: pass1.reasoningLog,
       },
       last_run: priorEntry
         ? {
@@ -701,9 +682,10 @@ export function parsePass1(text) {
     return m ? m[1].trim() : null;
   };
   const verdict = (grab("VERDICT") ?? "").toUpperCase();
-  const idx = text.search(/^\s*REASONING_LOG:\s*$/im);
+  // Stored as reasoningLog, the key every earlier run already uses.
+  const idx = text.search(/^\s*EVIDENCE_NOTES:\s*$/im);
   if (!VERDICT_NAMES.includes(verdict) || idx < 0) return null;
-  const reasoningLog = text.slice(idx).replace(/^\s*REASONING_LOG:\s*\n?/i, "").trim();
+  const reasoningLog = text.slice(idx).replace(/^\s*EVIDENCE_NOTES:\s*\n?/i, "").trim();
   if (!reasoningLog) return null;
   // Confidence gates how the verdict is DISPLAYED, so a missing or unparseable
   // rating must not silently become the permissive one. Anything that is not an

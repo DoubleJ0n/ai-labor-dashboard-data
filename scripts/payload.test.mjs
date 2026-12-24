@@ -370,23 +370,17 @@ test("the field that places the reabsorption axis is addressable for an overturn
   }
 });
 
-test("the reasoning log is uncapped, because it is the only record of the reasoning", async () => {
-  const { PASS1_SYSTEM } = await import("./analyst/prompt.mjs");
-  // A budget here saves ~11% of a run and destroys the only artifact that records why
-  // a verdict was reached. The truncation it was meant to prevent is handled by the
-  // ceiling plus a hard failure, neither of which costs an audit trail.
-  const flat = PASS1_SYSTEM.replace(/\s+/g, " ");
-  assert.match(PASS1_SYSTEM, /UNCAPPED, and uncapped on purpose/);
-  assert.match(flat, /ONLY SURVIVING RECORD/i,
-    "the reason the log is uncapped is the reason it must stay uncapped");
+test("the analyst is asked for its evidence, never for its thinking", async () => {
+  const { PASS1_SYSTEM, PASS2_SYSTEM } = await import("./analyst/prompt.mjs");
+  // The audit trail has to say what the call rests on and what cuts against it.
+  assert.match(PASS1_SYSTEM, /EVIDENCE_NOTES:/);
+  assert.match(PASS1_SYSTEM, /strongest case against that reading/);
+  assert.match(PASS1_SYSTEM, /explanations you\s+considered and the evidence against each/);
 
-  // No word or length budget may come back on this field. If truncation recurs the
-  // answer is a higher ceiling, not a shorter log.
-  assert.ok(!/UNDER ABOUT [\d,]+ WORDS/i.test(flat),
-    "a length budget on the sole audit artifact is the trade that was already rejected");
-
-  // And the analyst is told why length here is free, so it does not compress defensively.
-  assert.match(flat, /run is DISCARDED rather than published/i);
+  for (const p of [PASS1_SYSTEM, PASS2_SYSTEM]) {
+    assert.ok(!/your thinking|full working|reasoning[ _]log/i.test(p),
+      "ask for evidence and counter-evidence, not for a record of the model's thinking");
+  }
 });
 
 // --- A summary string may not overstate its own panel (2026-08-07) ------------

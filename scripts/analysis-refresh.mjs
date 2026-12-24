@@ -5,7 +5,7 @@
 // PASS 1 is blind: current data, long-run history, what moved since last run, and
 // the news package. No prior verdict. It picks AUGMENTATION or DISPLACEMENT (or
 // CONFOUNDED with a named cause), inverts every panel it leans on, and pre-registers
-// a falsifier on a fixed 90-day horizon. Its reasoning log is uncapped and stored,
+// a falsifier on a fixed 90-day horizon. Its evidence notes are stored,
 // never shown. PASS 2 writes the published note, the full analysis and the
 // notification line, at a length proportional to what changed. Pass 2 cannot alter
 // the verdict, and as of 2026-07-28 it is no longer asked whether it agrees with
@@ -528,9 +528,8 @@ async function callModel(request, label) {
       `output=${message.usage?.output_tokens}). That ceiling is ${request.model}'s own output ` +
       "maximum, so this is not a limit that can be raised — the response is genuinely as " +
       "long as the model can make it. The run is discarded rather than published, because a " +
-      "verdict whose reasoning log was cut off still parses and would be indistinguishable " +
-      "from a complete one. Do not fix this by shortening the reasoning log: that log is the " +
-      "only surviving record of the reasoning behind the verdict.",
+      "verdict whose evidence notes were cut off still parses and would be indistinguishable " +
+      "from a complete one. The notes are the record of what the verdict rests on.",
     );
   }
 
@@ -869,7 +868,7 @@ function appendEntry(entry, result) {
     writeFileSync(
       path.join(TRANSCRIPT_DIR, `${stem}.reasoning.md`),
       [
-        `# Reasoning log ${dataMonth} (run ${entry.runAt})`,
+        `# Evidence notes ${dataMonth} (run ${entry.runAt})`,
         ``,
         `Model: ${result.model} | effort: ${result.effort} | verdict: ${entry.verdict}`,
         `Input snapshot: ${inputHash}`,
@@ -915,7 +914,7 @@ function appendEntry(entry, result) {
           ``,
           `Verdict: ${entry.verdict} | ${entry.analysisStats?.words ?? "?"} words`,
           `Reader-facing. The same argument as the published note, developed at length.`,
-          `This is NOT the reasoning log — see ${stem}.reasoning.md for that.`,
+          `This is NOT the evidence notes — see ${stem}.reasoning.md for those.`,
           ``,
           `---`,
           ``,
