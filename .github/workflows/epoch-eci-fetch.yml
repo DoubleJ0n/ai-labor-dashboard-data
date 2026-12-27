@@ -1,0 +1,43 @@
+name: epoch-eci-fetch
+
+# Daily copy of the Epoch Capabilities Index (CC BY 4.0). FREE, no key. Scores are
+# re-estimated upstream as results arrive, so the file is replaced whole. Fails if the
+# scale's two fixed points have moved.
+on:
+  schedule:
+    - cron: "40 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shares the pool-write group with every other refresh job, so commits never race.
+concurrency:
+  group: pool-write
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        run: node --test scripts/epoch-eci-fetch.test.mjs
+      - name: Fetch the index
+        run: node scripts/epoch-eci-fetch.mjs
+      - name: Commit
+        run: |
+          git config user.name "pool-refresh-bot"
+          git config user.email "actions@github.com"
+          git add data/epoch/eci.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "epoch: capabilities index update"
+            git pull --rebase origin main
+            git push
+          fi
